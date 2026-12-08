@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celesta Gold — Lập Kế Hoạch Content MKT & Tin Nhắn Zalo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1B365D;
+            --navy-dark: #122540;
+            --gold: #9A7336;
+            --gold-light: #C6A263;
+            --gold-soft: #FAF6EE;
+            --slate: #2C3E50;
+            --muted: #64748B;
+            --bg: #F6F7F9;
+            --card: #FFFFFF;
+            --border: #E2E8F0;
+            --font-sans: 'Be Vietnam Pro', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+            --font-serif: 'Lora', 'Be Vietnam Pro', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--slate);
+            line-height: 1.55;
+            font-size: 14.5px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 100%);
+            border-bottom: 3px solid var(--gold);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(18, 37, 64, 0.16);
+        }
+        .navbar-brand {
+            color: #FFFFFF;
+            font-family: var(--font-serif);
+            font-size: 1.32rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-badge {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            background: rgba(154, 115, 54, 0.25);
+            color: #F3D9A4;
+            border: 1px solid rgba(243, 217, 164, 0.45);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        .nav-link {
+            color: #E2E8F0;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .nav-link.active, .nav-link:hover {
+            background: rgba(154, 115, 54, 0.28);
+            color: #F3D9A4;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 26px auto 40px;
+            padding: 0 18px;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #244675 100%);
+            color: #FFFFFF;
+            padding: 34px 28px;
+            border-radius: 12px;
+            border-bottom: 4px solid var(--gold);
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 20px rgba(18, 37, 64, 0.14);
+        }
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #F3D9A4;
+            background: rgba(154, 115, 54, 0.22);
+            border: 1px solid rgba(243, 217, 164, 0.4);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .hero p {
+            color: #CBD5E1;
+            font-size: 0.94rem;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .section-header {
+            background: #F8FAFC;
+            padding: 14px 20px;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .section-header h2 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        .section-tag {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--gold);
+            background: var(--gold-soft);
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid #E8D7B7;
+        }
+        .card-body { padding: 20px; }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        @media (max-width: 860px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        /* Selectable Cards */
+        .select-card {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 15px 16px;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.18s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .select-card:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 4px 12px rgba(154, 115, 54, 0.1);
+            transform: translateY(-1px);
+        }
+        .select-card.selected {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+            box-shadow: 0 4px 14px rgba(154, 115, 54, 0.16);
+        }
+        .select-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .card-title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.35;
+        }
+        .card-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+        .card-meta {
+            margin-top: auto;
+            padding-top: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .check-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #CBD5E1;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #FFFFFF;
+            background: #FFFFFF;
+            transition: all 0.15s;
+        }
+        .select-card.selected .check-dot {
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+        .select-card.selected .check-dot::after { content: "✓"; font-weight: 800; }
+
+        /* Topic Pills */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        @media (max-width: 860px) { .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 580px) { .topic-grid { grid-template-columns: 1fr; } }
+
+        .topic-card {
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 12px 14px;
+            cursor: pointer;
+            background: #FFFFFF;
+            transition: all 0.15s;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .topic-card:hover { border-color: var(--navy); }
+        .topic-card.selected {
+            border-color: var(--navy);
+            background: #EEF3F8;
+        }
+        .topic-card input {
+            margin-top: 3px;
+            accent-color: var(--navy);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .topic-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+        .topic-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+        /* CTA Button */
+        .cta-wrap {
+            text-align: center;
+            margin: 28px 0 12px;
+        }
+        .btn-primary-gold {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            color: #FFFFFF;
+            border: 2px solid var(--gold);
+            padding: 14px 38px;
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 16px rgba(27, 54, 93, 0.24);
+            transition: all 0.2s;
+        }
+        .btn-primary-gold:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--navy-dark);
+            color: #CBD5E1;
+            border-top: 3px solid var(--gold);
+            padding: 18px 20px;
+            text-align: center;
+            font-size: 0.83rem;
+            margin-top: 36px;
+        }
+        .site-footer strong { color: #F3D9A4; }
+        .site-footer .footer-sub { margin-top: 4px; font-size: 0.76rem; color: #94A3B8; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="index.html">
+        CELESTA GOLD <span class="brand-badge">Content MKT Studio</span>
+    </a>
+    <div class="nav-links">
+        <a class="nav-link active" href="index.html">1. Chọn Chân Dung</a>
+        <a class="nav-link" href="inputs.html">2. Cá Nhân Hóa & Xuất Bài</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="hero">
+        <span class="hero-tag">Chạy trực tiếp · 0 đồng phí API · Chuẩn tuân thủ BĐS</span>
+        <h1>Công Cụ Lập Kế Hoạch Content MKT & Tin Nhắn Zalo Cá Nhân Hóa</h1>
+        <p>Giúp Chuyên viên Tư vấn tạo trọn bộ chuỗi tin nhắn Zalo 15 ngày (8 bài) hoặc chuỗi 7 ngày đào tạo đại lý cho dự án Celesta Gold — may đo theo đúng nhu cầu, mối quan tâm và phong cách của từng khách hàng.</p>
+    </div>
+
+    <!-- BƯỚC 1: CHỌN CHẾ ĐỘ CHIẾN DỊCH -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2>1. Chọn loại kế hoạch nội dung</h2>
+            <span class="section-tag">Bước 1 · Lộ trình chuẩn phễu</span>
+        </div>
+        <div class="card-body">
+            <div class="grid-2">
+                <div class="select-card selected" data-mode="khach_15" onclick="selectMode('khach_15', this)">
+                    <div class="select-card-top">
+                        <div class="card-title">Chuỗi 15 Ngày — Chăm Sóc 1-1 Từng Khách Hàng (8 Bài)</div>
+                        <span class="check-dot"></span>
+                    </div>
+                    <div class="card-desc">Gửi trực tiếp qua Zalo/Facebook vào các Ngày 1, 3, 5, 7, 9, 11, 13, 15 theo lộ trình Biết → Tin → Yêu → Hành động (2 Nurture – 4 Educate – 2 Convert). Độ dài chuẩn ~180–210 từ/bài, sạch nhãn nội bộ để copy dán ngay.</div>
+                    <div class="card-meta">Dành cho: Chuyên viên gửi chăm sóc khách ấm / khách đầu tư</div>
+                </div>
+                <div class="select-card" data-mode="daily_7" onclick="selectMode('daily_7', this)">
+                    <div class="select-card-top">
+                        <div class="card-title">Chuỗi 7 Ngày — Đào Tạo & Nâng Cấp Năng Lực Đại Lý (7 Bài)</div>
+                        <span class="check-dot"></span>
+                    </div>
+                    <div class="card-desc">Đăng liên tục 7 ngày trong nhóm Zalo / Facebook nội bộ (1 Nurture – 4 Educate – 2 Convert) với 7 định dạng: Bài viết, Carousel, Infographic, Video ngắn, Case Study, Kịch bản Roleplay và Thử thách thực chiến.</div>
+                    <div class="card-meta">Dành cho: Quản lý kinh doanh / Trainer / Trưởng nhóm đại lý</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BƯỚC 2: CHỌN CHÂN DUNG & NHU CẦU ĐẦU TƯ CỦA KHÁCH HÀNG -->
+    <div class="section-card" id="personaSection">
+        <div class="section-header">
+            <h2>2. Chọn chân dung & nhu cầu cốt lõi của khách hàng</h2>
+            <span class="section-tag">Bước 2 · Khớp tâm lý khách</span>
+        </div>
+        <div class="card-body">
+            <div class="grid-3">
+                <div class="select-card selected" data-persona="dau_tu_dong_tien" onclick="selectPersona('dau_tu_dong_tien', this)">
+                    <div class="select-card-top">
+                        <div class="card-title">Nhà đầu tư Giữ tài sản & So sánh kênh vốn</div>
+                        <span class="check-dot"></span>
+                    </div>
+                    <div class="card-desc">Đang để tiền gửi tiết kiệm hoặc chứng khoán, cần bài toán so sánh công bằng trên cùng số vốn, nhìn rõ kịch bản Bất lợi và Điểm hòa vốn.</div>
+                    <div class="card-meta">Gợi ý: 2PN 78,2–85,3 m²</div>
+                </div>
+
+                <div class="select-card" data-persona="dau_tu_ha_tang" onclick="selectPersona('dau_tu_ha_tang', this)">
+                    <div class="select-card-top">
+                        <div class="card-title">Nhà đầu tư BĐS chuyên nghiệp / Chuyển dịch Khu Đông</div>
+                        <span class="check-dot"></span>
+                    </div>
+                    <div class="card-desc">Quan tâm mặt bằng đơn giá 98 tr/m² so với khu vực khác, dư địa 12 đại công trình hạ tầng Khu Nam (Nguyễn Hữu Thọ 60m, Metro số 4, Cầu Thủ Thiêm 4...).</div>
+                    <div class="card-meta">Gợi ý: 2PN hoặc 3PN</div>
+                </div>
+
+                <div class="select-card" data-persona="o_thuc_gia_dinh" onclick="selectPersona('o_thuc_gia_dinh', this)">
+                    <div class="select-card-top">
+                        <div class="card-title">Gia đình thành đạt mua ở thực (Upgrade không gian sống)</div>
+                        <span class="check-dot"></span>
+                    </div>
+                    <div class="card-desc">Ưu tiên sự riêng tư (420 căn, 4 căn/thang máy, 90% đơn/song lập), 59 tiện ích 4 tầng chuẩn Well-being, cách PMH 1,5 km, Savills vận hành.</div>
+                    <div class="card-meta">Gợi ý: 3PN (110–115 m²) / 4PN (147 m²)</div>
+                </div>
+
+                <div class="select-card" data-persona="don_bay_htls" onclick="selectPersona('don_bay_htls', this)">
+                    <div class="select-card-top">
+                        <div class="card-title">Khách hàng tối ưu vốn tự có (Đòn bẩy HTLS 3 năm)</div>
+                        <span class="check-dot"></span>
+                    </div>
+                    <div class="card-desc">Muốn dùng vốn ban đầu nhẹ (20% đến khi nhận nhà), quan tâm chính sách hỗ trợ lãi suất 3 năm, ân hạn nợ gốc 36 tháng và phương án dòng tiền sau ưu đãi.</div>
+                    <div class="card-meta">Gợi ý: 1PN hoặc 2PN</div>
+                </div>
+
+                <div class="select-card" data-persona="than_trong_phap_ly" onclick="selectPersona('than_trong_phap_ly', this)">
+                    <div class="select-card-top">
+                        <div class="card-title">Khách hàng thận trọng Pháp lý & Tiến độ bàn giao</div>
+                        <span class="check-dot"></span>
+                    </div>
+                    <div class="card-desc">Từng e ngại dự án chậm tiến độ; cần bảo chứng liên danh 3 quốc gia Keppel – Phú Long – Nomura, VietinBank bảo lãnh, pháp lý hoàn chỉnh & bàn giao dự kiến T12/2027.</div>
+                    <div class="card-meta">Gợi ý: 2PN / 3PN Lịch Chuẩn</div>
+                </div>
+
+                <div class="select-card" data-persona="viet_kieu_cho_thue" onclick="selectPersona('viet_kieu_cho_thue', this)">
+                    <div class="select-card-top">
+                        <div class="card-title">Việt kiều / Chuyên gia khai thác cho thuê</div>
+                        <span class="check-dot"></span>
+                    </div>
+                    <div class="card-desc">Quan tâm chuẩn xanh BCA Green Mark Gold, nội thất quốc tế, tiện ích Hồ bơi muối khoáng 50m & cộng đồng chuyên gia Khu Nam thuê dài hạn.</div>
+                    <div class="card-meta">Gợi ý: 1PN (51,9–66,2 m²) / 2PN</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BƯỚC 3: CHỌN CÁC CHỦ ĐỀ KHÁCH HÀNG QUAN TÂM -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2>3. Chọn các chủ đề (Topics) khách hàng đang quan tâm nhất</h2>
+            <span class="section-tag">Bước 3 · Chọn từ 2 đến 4 chủ đề</span>
+        </div>
+        <div class="card-body">
+            <div class="topic-grid">
+                <label class="topic-card selected" onclick="toggleTopic(this)">
+                    <input type="checkbox" value="so_sanh_tai_chinh" checked>
+                    <div>
+                        <div class="topic-title">So sánh đầu tư & Điểm hòa vốn</div>
+                        <div class="topic-sub">Đặt cùng số vốn lên bàn cân với Tiết kiệm, Chứng khoán, BĐS khác (đủ 3 kịch bản).</div>
+                    </div>
+                </label>
+
+                <label class="topic-card selected" onclick="toggleTopic(this)">
+                    <input type="checkbox" value="ha_tang_khu_nam" checked>
+                    <div>
+                        <div class="topic-title">12 Đại công trình Hạ tầng Khu Nam</div>
+                        <div class="topic-sub">Mở rộng Nguyễn Hữu Thọ 60m, Metro số 4, Cầu Thủ Thiêm 4, Cầu Phú Mỹ 2, Cầu Cần Giờ...</div>
+                    </div>
+                </label>
+
+                <label class="topic-card selected" onclick="toggleTopic(this)">
+                    <input type="checkbox" value="phap_ly_lien_danh" checked>
+                    <div>
+                        <div class="topic-title">Pháp lý & Liên danh 3 Quốc gia</div>
+                        <div class="topic-sub">Keppel – Phú Long – Nomura, VietinBank bảo lãnh, nghiệm thu móng, dự kiến giao T12/2027.</div>
+                    </div>
+                </label>
+
+                <label class="topic-card" onclick="toggleTopic(this)">
+                    <input type="checkbox" value="kien_truc_tien_ich">
+                    <div>
+                        <div class="topic-title">Kiến trúc 420 căn & 59 Tiện ích</div>
+                        <div class="topic-sub">90% căn đơn/song lập, 4 căn/thang máy, BCA Green Mark Gold, hồ bơi muối khoáng 50m.</div>
+                    </div>
+                </label>
+
+                <label class="topic-card" onclick="toggleTopic(this)">
+                    <input type="checkbox" value="lich_thanh_toan_htls">
+                    <div>
+                        <div class="topic-title">3 Lịch thanh toán & Chính sách HTLS</div>
+                        <div class="topic-sub">Lịch Chuẩn, Lịch Nhanh, và HTLS 3 năm (ân hạn gốc 36 tháng) minh bạch điều kiện.</div>
+                    </div>
+                </label>
+
+                <label class="topic-card" onclick="toggleTopic(this)">
+                    <input type="checkbox" value="khai_thac_cho_thue">
+                    <div>
+                        <div class="topic-title">Khai thác cho thuê & Thanh khoản</div>
+                        <div class="topic-sub">Dòng tiền cho thuê tham chiếu Khu Nam, vị trí cách PMH 1,5 km, Savills vận hành.</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-wrap">
+        <button type="button" class="btn-primary-gold" onclick="proceedToInputs()">Tiếp tục Cá nhân hóa & Tạo Bộ Thẻ Zalo →</button>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div><strong>Nội dung tham khảo theo giả định và góc nhìn cá nhân của Chuyên viên tư vấn / Đại lý.</strong></div>
+    <div class="footer-sub">Công cụ hỗ trợ cá nhân hóa nội dung tư vấn dự án Celesta Gold — không phải tài liệu chính thức hay cam kết lợi nhuận từ Chủ đầu tư.</div>
+</footer>
+
+<script>
+    let currentMode = 'khach_15';
+    let currentPersona = 'dau_tu_dong_tien';
+
+    function selectMode(mode, el) {
+        currentMode = mode;
+        document.querySelectorAll('[data-mode]').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        const pSec = document.getElementById('personaSection');
+        pSec.style.opacity = mode === 'daily_7' ? '0.65' : '1';
+    }
+
+    function selectPersona(persona, el) {
+        currentPersona = persona;
+        document.querySelectorAll('[data-persona]').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    function toggleTopic(labelEl) {
+        setTimeout(() => {
+            const cb = labelEl.querySelector('input[type="checkbox"]');
+            labelEl.classList.toggle('selected', cb.checked);
+        }, 0);
+    }
+
+    function proceedToInputs() {
+        const checkedTopics = Array.from(document.querySelectorAll('.topic-card input:checked')).map(cb => cb.value);
+        const config = {
+            mode: currentMode,
+            persona: currentPersona,
+            topics: checkedTopics.length ? checkedTopics : ['so_sanh_tai_chinh', 'ha_tang_khu_nam', 'phap_ly_lien_danh']
+        };
+        localStorage.setItem('celestaContentConfig', JSON.stringify(config));
+        window.location.href = 'inputs.html';
+    }
+</script>
+</body>
+</html>

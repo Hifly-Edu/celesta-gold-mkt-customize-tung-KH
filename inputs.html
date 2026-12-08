@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celesta Gold — Cá Nhân Hóa Content MKT & Bộ Thẻ Zalo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --navy: #1B365D;
+            --navy-dark: #122540;
+            --gold: #9A7336;
+            --gold-light: #C6A263;
+            --gold-soft: #FAF6EE;
+            --slate: #2C3E50;
+            --muted: #64748B;
+            --bg: #F6F7F9;
+            --card: #FFFFFF;
+            --border: #E2E8F0;
+            --success: #15803D;
+            --nurture-bg: #E0F2FE;
+            --nurture-txt: #0369A1;
+            --educate-bg: #FAF6EE;
+            --educate-txt: #9A7336;
+            --convert-bg: #DCFCE7;
+            --convert-txt: #15803D;
+            --font-sans: 'Be Vietnam Pro', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+            --font-serif: 'Lora', 'Be Vietnam Pro', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--slate);
+            line-height: 1.55;
+            font-size: 14.5px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 100%);
+            border-bottom: 3px solid var(--gold);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(18, 37, 64, 0.16);
+        }
+        .navbar-brand {
+            color: #FFFFFF;
+            font-family: var(--font-serif);
+            font-size: 1.32rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-badge {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            background: rgba(154, 115, 54, 0.25);
+            color: #F3D9A4;
+            border: 1px solid rgba(243, 217, 164, 0.45);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF !important;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 7px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-home:hover { background: var(--gold); border-color: var(--gold); }
+
+        .container {
+            max-width: 1180px;
+            margin: 24px auto 36px;
+            padding: 0 18px;
+        }
+
+        /* Notice boxes */
+        .compliance-box {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--navy);
+            border-radius: 8px;
+            padding: 13px 18px;
+            margin-bottom: 18px;
+            font-size: 0.86rem;
+            color: var(--navy);
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .page-title h1 {
+            font-family: var(--font-serif);
+            font-size: 1.72rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .page-title p { color: var(--muted); font-size: 0.92rem; }
+
+        /* Cards */
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .section-header {
+            background: #F8FAFC;
+            padding: 13px 20px;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .section-header h2 { font-size: 1rem; font-weight: 700; color: var(--navy); }
+        .section-tag {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--gold);
+            background: var(--gold-soft);
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid #E8D7B7;
+        }
+        .card-body { padding: 20px; }
+
+        /* Form Grids */
+        .grid { display: grid; gap: 15px; }
+        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        @media (max-width: 900px) { .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+        .field-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-label { font-size: 0.84rem; font-weight: 600; color: var(--slate); }
+        .form-hint { font-size: 0.75rem; color: var(--muted); }
+        .form-control, .form-select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.91rem;
+            color: var(--navy);
+            font-weight: 600;
+            background: #FFFFFF;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(154, 115, 54, 0.15);
+        }
+
+        /* Style Cards */
+        .style-card {
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            cursor: pointer;
+            background: #FFFFFF;
+            transition: all 0.15s;
+        }
+        .style-card:hover { border-color: var(--gold-light); }
+        .style-card.active {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+        }
+        .style-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+        .style-desc { font-size: 0.78rem; color: var(--muted); }
+
+        /* Topic Pills */
+        .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+        .opt-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--slate);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s;
+        }
+        .opt-pill.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+        /* Buttons */
+        .btn-row { text-align: center; margin: 22px 0 8px; }
+        .btn-primary-gold {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            color: #FFFFFF;
+            border: 2px solid var(--gold);
+            padding: 13px 36px;
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(27, 54, 93, 0.22);
+            transition: all 0.2s;
+        }
+        .btn-primary-gold:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-1px); }
+
+        .btn-action {
+            background: #FFFFFF;
+            color: var(--navy);
+            border: 1.5px solid var(--navy);
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-family: var(--font-sans);
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-action:hover { background: var(--navy); color: #FFFFFF; }
+        .btn-action.gold { border-color: var(--gold); color: var(--gold); }
+        .btn-action.gold:hover { background: var(--gold); color: #FFFFFF; }
+        .btn-action.solid-navy { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+        .btn-action.solid-navy:hover { background: var(--gold); border-color: var(--gold); }
+
+        /* Output Section */
+        .output-section { display: none; margin-top: 30px; }
+        .output-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding: 15px 18px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Overview Table */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th {
+            background: var(--navy);
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 9px 10px;
+            text-align: left;
+            border: 1px solid #2A4A78;
+        }
+        td { padding: 8px 10px; border: 1px solid var(--border); vertical-align: middle; }
+        tr:nth-child(even) td { background: #F8FAFC; }
+
+        .stage-badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .stage-nurture { background: var(--nurture-bg); color: var(--nurture-txt); }
+        .stage-educate { background: var(--educate-bg); color: var(--educate-txt); }
+        .stage-convert { background: var(--convert-bg); color: var(--convert-txt); }
+
+        /* Content Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        @media (max-width: 860px) { .cards-grid { grid-template-columns: 1fr; } }
+
+        .post-card {
+            background: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            break-inside: avoid;
+        }
+        .post-card-head {
+            background: #F8FAFC;
+            padding: 11px 15px;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .post-card-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: 0.2px;
+        }
+        .post-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .word-count {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .post-card-body {
+            padding: 15px 16px;
+            font-size: 0.89rem;
+            color: #1E293B;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            flex-grow: 1;
+            outline: none;
+            background: #FFFFFF;
+        }
+        .post-card-body:focus {
+            background: #FFFDF7;
+            box-shadow: inset 0 0 0 2px rgba(154, 115, 54, 0.35);
+        }
+        .post-card-foot {
+            background: #F8FAFC;
+            padding: 9px 15px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .edit-hint { font-size: 0.74rem; color: var(--muted); }
+        .btn-copy-card {
+            background: var(--navy);
+            color: #FFFFFF;
+            border: none;
+            padding: 6px 13px;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-copy-card:hover { background: var(--gold); }
+        .btn-copy-card.copied { background: var(--success); }
+
+        /* Dropdown Lead Magnets */
+        .dropdown-bar {
+            background: #F8FAFC;
+            padding: 13px 20px;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .toggle-btn {
+            background: transparent;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        .toggle-btn:hover { color: var(--gold); }
+        .chevron-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: var(--navy);
+            color: #FFFFFF;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .collapse-body { display: none; padding: 20px; }
+        .collapse-body.open { display: block; }
+
+        .magnet-box {
+            border-left: 4px solid var(--gold);
+            background: #F8FAFC;
+            padding: 13px 16px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 12px;
+        }
+        .magnet-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .magnet-head h4 { font-size: 0.9rem; color: var(--navy); }
+        .magnet-text { font-size: 0.86rem; color: var(--slate); white-space: pre-wrap; }
+
+        /* Footer */
+        .site-footer {
+            background: var(--navy-dark);
+            color: #CBD5E1;
+            border-top: 3px solid var(--gold);
+            padding: 18px 20px;
+            text-align: center;
+            font-size: 0.83rem;
+            margin-top: 36px;
+        }
+        .site-footer strong { color: #F3D9A4; }
+        .site-footer .footer-sub { margin-top: 4px; font-size: 0.76rem; color: #94A3B8; }
+
+        @media print {
+            .no-print, .navbar, #inputsForm, .page-title, .output-toolbar, .post-card-foot { display: none !important; }
+            .output-section { display: block !important; margin-top: 0; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .collapse-body { display: block !important; }
+            body { background: #FFFFFF; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="index.html">
+        CELESTA GOLD <span class="brand-badge">Content MKT Studio</span>
+    </a>
+    <a href="index.html" class="btn-home">&larr; Về màn hình chọn Chân dung</a>
+</nav>
+
+<div class="container">
+    <div class="compliance-box no-print">
+        <strong>Nguyên tắc tuân thủ chuẩn Celesta Gold:</strong> Toàn bộ nội dung đối chiếu 100% thông số chuẩn (420 căn, 90% đơn/song lập, 4 căn/thang máy, 59 tiện ích, liên danh Keppel – Phú Long – Nomura, bàn giao dự kiến T12/2027); không dùng từ cam kết lợi nhuận tuyệt đối, minh bạch cả kịch bản bất lợi, không nhắc tên dự án đối thủ và sạch 100% nhãn nội bộ để copy dán thẳng Zalo/Facebook.
+    </div>
+
+    <div class="page-title">
+        <h1>Cá Nhân Hóa Nội Dung & Xuất Bộ Thẻ Zalo</h1>
+        <p>Nhập thông tin khách hàng, chọn phong cách tư vấn — hệ thống tự động tạo trọn bộ thẻ bài đăng sạch, sẵn sàng gửi ngay</p>
+    </div>
+
+    <form id="inputsForm">
+        <!-- 1. Chế độ & Hồ sơ Khách hàng -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>1. Thông tin Khách hàng & Chuyên viên Tư vấn</h2>
+                <span class="section-tag">Tự động cá nhân hóa từng thẻ tin nhắn</span>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-4" style="margin-bottom: 14px;">
+                    <div class="field-group">
+                        <label class="form-label" for="modeSelect">Chế độ chiến dịch</label>
+                        <select class="form-select" id="modeSelect">
+                            <option value="khach_15">Chuỗi 15 ngày — 8 bài KH (Zalo 1-1)</option>
+                            <option value="daily_7">Chuỗi 7 ngày — 7 bài Đào tạo Đại lý</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="personaSelect">Chân dung khách hàng</label>
+                        <select class="form-select" id="personaSelect">
+                            <option value="dau_tu_dong_tien">Đầu tư Giữ tài sản & So sánh kênh vốn</option>
+                            <option value="dau_tu_ha_tang">Đầu tư BĐS / Đón hạ tầng Khu Nam</option>
+                            <option value="o_thuc_gia_dinh">Gia đình thành đạt mua ở thực</option>
+                            <option value="don_bay_htls">Tối ưu vốn tự có (HTLS 3 năm)</option>
+                            <option value="than_trong_phap_ly">Thận trọng Pháp lý & Tiến độ</option>
+                            <option value="viet_kieu_cho_thue">Việt kiều / Chuyên gia cho thuê</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="danhXung">Danh xưng với khách</label>
+                        <select class="form-select" id="danhXung">
+                            <option value="Anh">Anh</option>
+                            <option value="Chị">Chị</option>
+                            <option value="Anh/Chị" selected>Anh/Chị</option>
+                            <option value="Cô/Chú">Cô/Chú</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="tenKhach">Tên khách hàng</label>
+                        <input type="text" class="form-control" id="tenKhach" placeholder="VD: Minh (để trống nếu gửi chung)" value="Minh">
+                    </div>
+                </div>
+
+                <div class="grid grid-4">
+                    <div class="field-group">
+                        <label class="form-label" for="layoutSelect">Dòng căn hộ quan tâm</label>
+                        <select class="form-select" id="layoutSelect">
+                            <option value="2PN Chuẩn (78,2–85,3 m² · từ 7,65 tỷ)" selected>2PN (78,2–85,3 m² · từ 7,65 tỷ)</option>
+                            <option value="1PN (51,9–66,2 m² · từ 5,09 tỷ)">1PN (51,9–66,2 m² · từ 5,09 tỷ)</option>
+                            <option value="3PN (110,2–115,7 m² · từ 10,80 tỷ)">3PN (110,2–115,7 m² · từ 10,80 tỷ)</option>
+                            <option value="4PN (147,3 m² · từ 14,44 tỷ)">4PN (147,3 m² · từ 14,44 tỷ)</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="kenhHienTai">Mối bận tâm / Kênh vốn hiện tại</label>
+                        <input type="text" class="form-control" id="kenhHienTai" value="đang gửi tiết kiệm và cân nhắc chuyển sang BĐS trung hạn">
+                        <span class="form-hint">Sẽ lồng tự nhiên vào bài mở đầu & bài so sánh</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="tenSale">Tên Chuyên viên tư vấn</label>
+                        <input type="text" class="form-control" id="tenSale" placeholder="VD: Hương" value="em">
+                        <span class="form-hint">Xưng hô trong tin nhắn (VD: em / em Hương)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="sdtSale">SĐT / Link công cụ gửi kèm (tùy chọn)</label>
+                        <input type="text" class="form-control" id="sdtSale" placeholder="VD: 09xx xxx xxx">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Chọn Phong cách Tin nhắn & Tư vấn Zalo -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>2. Chọn Phong cách Tin nhắn & Tư vấn Zalo</h2>
+                <span class="section-tag">Thay đổi giọng văn toàn bộ chuỗi bài</span>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-4" id="styleGrid">
+                    <div class="style-card active" data-style="chuyen_gia" onclick="selectStyle('chuyen_gia', this)">
+                        <div class="style-title">Chuyên gia Phân tích & Số liệu</div>
+                        <div class="style-desc">Điềm đạm, sắc bén, dẫn chứng con số & minh bạch kịch bản bất lợi. Hợp khách đầu tư lý trí.</div>
+                    </div>
+                    <div class="style-card" data-style="than_tinh" onclick="selectStyle('than_tinh', this)">
+                        <div class="style-title">Thân tình & Đồng hành</div>
+                        <div class="style-desc">Gần gũi như người quen chia sẻ góc nhìn chân thành, không áp lực chốt. Hợp khách ấm.</div>
+                    </div>
+                    <div class="style-card" data-style="ngan_gon" onclick="selectStyle('ngan_gon', this)">
+                        <div class="style-title">Ngắn gọn cho Doanh nhân</div>
+                        <div class="style-desc">Súc tích (~150 từ), đi thẳng vào gạch đầu dòng trọng tâm, tôn trọng thời gian của sếp.</div>
+                    </div>
+                    <div class="style-card" data-style="quiet_luxury" onclick="selectStyle('quiet_luxury', this)">
+                        <div class="style-title">Tinh tế Quiet Luxury</div>
+                        <div class="style-desc">Nhấn mạnh chuẩn sống riêng tư 4 căn/thang máy, 90% đơn/song lập, không gian Well-being.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Bật/tắt nhanh Các chủ đề quan tâm -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>3. Chủ đề (Topics) trọng tâm đưa vào 4 bài Giáo dục (Educate)</h2>
+                <span class="section-tag">Đang đồng bộ từ màn hình trước</span>
+            </div>
+            <div class="card-body">
+                <div class="pill-wrap" id="topicPills"></div>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button type="submit" class="btn-primary-gold">Tạo Trọn Bộ Kế Hoạch & Thẻ Tin Nhắn Zalo</button>
+        </div>
+    </form>
+
+    <!-- KẾT QUẢ XUẤT RA -->
+    <div id="outputSection" class="output-section">
+        <div class="output-toolbar no-print">
+            <div>
+                <strong style="color:var(--navy); font-size:1.04rem;" id="resultHeadline">Kế hoạch Content Marketing Celesta Gold</strong>
+                <div style="font-size:0.81rem; color:var(--muted);" id="resultSubline">Mỗi thẻ sạch 100% nhãn nội bộ — bấm trực tiếp vào nội dung để chỉnh sửa nhanh trước khi copy dán Zalo</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-action solid-navy" onclick="downloadWordCards()">Tải Bộ Thẻ Content (.doc)</button>
+                <button type="button" class="btn-action gold" onclick="exportExcelSchedule()">Tải Lịch Đăng (.xlsx)</button>
+                <button type="button" class="btn-action" onclick="copyAllCards()">Copy Toàn bộ</button>
+                <button type="button" class="btn-action" onclick="window.print()">In / Lưu PDF</button>
+            </div>
+        </div>
+
+        <!-- PHẦN 1: BẢNG LỘ TRÌNH TỔNG QUAN -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>Phần 1: Lộ trình Tổng quan (Biết → Tin → Yêu → Hành động)</h2>
+                <span class="section-tag" id="funnelBadge">2 Nurture · 4 Educate · 2 Convert</span>
+            </div>
+            <div class="card-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:90px;">Lịch gửi</th>
+                                <th style="width:110px;">Tầng phễu</th>
+                                <th style="width:155px;">Định dạng</th>
+                                <th>Mục tiêu & Góc tiếp cận chính</th>
+                                <th style="width:95px; text-align:center;">Số từ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roadmapTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHẦN 2: HỆ THỐNG THẺ BÀI ĐĂNG ĐỘC LẬP -->
+        <div style="display:flex; align-items:center; justify-content:space-between; margin: 22px 0 12px; flex-wrap:wrap; gap:8px;">
+            <h2 style="font-size:1.1rem; color:var(--navy);">Phần 2: Hệ thống Thẻ Bài Đăng Độc Lập (Chuẩn Copy-Paste Zalo / Facebook)</h2>
+            <span style="font-size:0.8rem; color:var(--muted);">Gợi ý: Nhấp trực tiếp vào chữ trong thẻ để sửa câu chữ theo ý riêng rồi bấm Copy</span>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+
+        <!-- PHẦN 3: BỘ QUÀ TẶNG / LEAD MAGNETS & MẪU TIN NHẮN GỬI KÈM TÀI LIỆU -->
+        <div class="section-card" id="magnetCard">
+            <div class="dropdown-bar">
+                <button type="button" class="toggle-btn" onclick="toggleMagnets()">
+                    <span>Phần 3: Bộ Quà tặng (Lead Magnets) & Mẫu Tin Nhắn Zalo Gửi Kèm Tài Liệu</span>
+                    <span class="chevron-badge" id="magnetChevron">▼ Mở xem</span>
+                </button>
+                <span class="section-tag">3 Mẫu tin nhắn gửi file tỷ lệ phản hồi cao</span>
+            </div>
+            <div class="collapse-body" id="magnetCollapse">
+                <div id="magnetList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div><strong>Nội dung tham khảo theo giả định và góc nhìn cá nhân của Chuyên viên tư vấn / Đại lý.</strong></div>
+    <div class="footer-sub">Toàn bộ thông số dự án Celesta Gold đối chiếu theo tài liệu hiện hành; mọi phép tính dòng tiền mang tính giả định tham khảo, không phải cam kết lợi nhuận từ Chủ đầu tư.</div>
+</footer>
+
+<script>
+    const ALL_TOPICS = [
+        { id: 'so_sanh_tai_chinh', label: 'So sánh đầu tư & Điểm hòa vốn' },
+        { id: 'ha_tang_khu_nam',   label: '12 Đại công trình Hạ tầng Khu Nam' },
+        { id: 'phap_ly_lien_danh', label: 'Pháp lý & Liên danh 3 Quốc gia' },
+        { id: 'kien_truc_tien_ich',label: 'Kiến trúc 420 căn & 59 Tiện ích' },
+        { id: 'lich_thanh_toan_htls', label: '3 Lịch thanh toán & HTLS 3 năm' },
+        { id: 'khai_thac_cho_thue',label: 'Khai thác cho thuê & Thanh khoản' }
+    ];
+
+    let selectedStyle = 'chuyen_gia';
+    let selectedTopics = ['so_sanh_tai_chinh', 'ha_tang_khu_nam', 'phap_ly_lien_danh'];
+    let generatedPlan = null;
+
+    function countWords(str) {
+        return (str || '').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function getDateStamp() {
+        const d = new Date();
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        return `${dd}${mm}${yyyy}`;
+    }
+
+    function selectStyle(style, el) {
+        selectedStyle = style;
+        document.querySelectorAll('.style-card').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    function renderTopicPills() {
+        const wrap = document.getElementById('topicPills');
+        wrap.innerHTML = '';
+        ALL_TOPICS.forEach(t => {
+            const isSel = selectedTopics.includes(t.id);
+            const span = document.createElement('span');
+            span.className = 'opt-pill' + (isSel ? ' active' : '');
+            span.textContent = (isSel ? '✓ ' : '+ ') + t.label;
+            span.onclick = () => {
+                if (selectedTopics.includes(t.id)) {
+                    if (selectedTopics.length > 1) selectedTopics = selectedTopics.filter(x => x !== t.id);
+                } else {
+                    selectedTopics.push(t.id);
+                }
+                renderTopicPills();
+            };
+            wrap.appendChild(span);
+        });
+    }
+
+    function toggleMagnets() {
+        const el = document.getElementById('magnetCollapse');
+        const ch = document.getElementById('magnetChevron');
+        const open = el.classList.toggle('open');
+        ch.textContent = open ? '▲ Thu gọn' : '▼ Mở xem';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            const saved = JSON.parse(localStorage.getItem('celestaContentConfig') || 'null');
+            if (saved) {
+                if (saved.mode) document.getElementById('modeSelect').value = saved.mode;
+                if (saved.persona) document.getElementById('personaSelect').value = saved.persona;
+                if (Array.isArray(saved.topics) && saved.topics.length) selectedTopics = saved.topics;
+            }
+        } catch {}
+
+        renderTopicPills();
+
+        document.getElementById('inputsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            generateContentPlan();
+        });
+    });
+
+    // =========================================================================
+    // BỘ TẠO CONTENT CÁ NHÂN HÓA 100% CLIENT-SIDE (CHUẨN SKILL & MASTER BRIEF)
+    // =========================================================================
+    function getToneHelpers(style, kh, sale, sdt) {
+        const sign = sdt ? `${sale} (${sdt})` : sale;
+        if (style === 'than_tinh') {
+            return {
+                greet: `Chào ${kh} nhé 👋`,
+                softOpen: `Hôm nay rảnh một chút, ${sale} gửi ${kh} một góc nhìn nhỏ để ${kh} tham khảo thêm, không có áp lực gì đâu ạ.`,
+                ctaCheck: `${kh} xem qua có thấy điểm nào thú vị không, nhắn lại để ${sale} trao đổi thêm cho vui nhé!`,
+                ctaMeet: `Cuối tuần này nếu ${kh} rảnh 30 phút, ${sale} mời ${kh} ghé Nhà mẫu Celesta Avenue (304–306–308 Nguyễn Hữu Thọ) uống ly cà phê và xem trực tiếp không gian căn hộ nhé ☕`,
+                sign
+            };
+        }
+        if (style === 'ngan_gon') {
+            return {
+                greet: `Chào ${kh},`,
+                softOpen: `${sale} tóm tắt nhanh 3 ý cốt lõi để không mất thời gian của ${kh}:`,
+                ctaCheck: `${kh} quan tâm điểm nào nhất, nhắn giúp ${sale} 1 dòng để gửi đúng tài liệu chi tiết ạ.`,
+                ctaMeet: `Nếu tiện lịch tuần này, ${sale} xin phép đặt lịch 20 phút tại Nhà mẫu Celesta Avenue (304–306–308 Nguyễn Hữu Thọ) để ${kh} xem thực tế layout ạ.`,
+                sign
+            };
+        }
+        if (style === 'quiet_luxury') {
+            return {
+                greet: `Thân chào ${kh} ✨`,
+                softOpen: `Với những khách hàng đề cao sự riêng tư và giá trị bền vững như ${kh}, ${sale} xin chia sẻ một chi tiết rất đáng giá tại Celesta Gold.`,
+                ctaCheck: `${kh} thấy tiêu chuẩn sống này có chạm đúng gu không gian ${kh} đang tìm kiếm không ạ?`,
+                ctaMeet: `${sale} trân trọng mời ${kh} dành chút thời gian trải nghiệm không gian tinh tế tại Nhà mẫu Celesta Avenue (304–306–308 Nguyễn Hữu Thọ) cùng ${sign} ạ.`,
+                sign
+            };
+        }
+        // Mặc định: chuyen_gia
+        return {
+            greet: `Chào ${kh},`,
+            softOpen: `Dưới góc độ phân tích dữ liệu thực tế cho dòng vốn trung hạn, ${sale} gửi ${kh} một số thông tin đối chiếu minh bạch về Celesta Gold.`,
+            ctaCheck: `${kh} muốn ${sale} chạy lại con số theo giả định riêng của ${kh} thì nhắn giúp ${sale} nhé.`,
+            ctaMeet: `${sale} mời ${kh} ghé Nhà mẫu Celesta Avenue (304–306–308 Nguyễn Hữu Thọ) để xem trực tiếp sa bàn, hồ sơ pháp lý và đối chiếu bảng tính dòng tiền chi tiết ạ.`,
+            sign
+        };
+    }
+
+    function buildTopicCard(topicId, dayNum, kh, sale, layout, kenh, tone, style) {
+        const isShort = (style === 'ngan_gon');
+        const map = {
+            so_sanh_tai_chinh: {
+                goal: 'Đặt cùng số vốn lên bàn cân công bằng (Cơ sở – Bất lợi – Điểm hòa vốn)',
+                text: isShort
+                    ? `${tone.greet}\n\n📊 Gửi ${kh} 3 con số so sánh công bằng cho dòng vốn ${layout} (theo giả định 4 năm đến T12/2030):\n• Nguyên tắc: Các kênh gửi tiết kiệm hay BĐS khác chỉ nhận đúng số tiền và đúng ngày đóng theo lịch Celesta Gold.\n• Kịch bản Cơ sở (tăng giá 11%/năm theo trung bình 10 năm TP.HCM): Tài sản ròng vượt trội so với giữ tiền gửi tiết kiệm.\n• Kịch bản Bất lợi (giá đi ngang 2 năm đầu rồi tăng 4%/năm): Vẫn nhìn rõ biên độ rủi ro và Điểm hòa vốn chỉ khoảng ~5–7%/năm.\n\n📌 Lưu ý: Đây là phép tính theo giả định để tham khảo, không phải cam kết lợi nhuận.\n\n👉 ${tone.ctaCheck}`
+                    : `${tone.greet}\n\n📊 Khi ${kh} đang ${kenh}, câu hỏi quan trọng nhất không phải là đoán giá thị trường tăng bao nhiêu, mà là: "Cùng một số vốn đó, sau 4 năm (dự kiến T12/2030) mỗi kênh đứng ở đâu?"\n\nTheo mô hình tính toán giả định đặt cùng số vốn lên bàn cân công bằng (phần vốn chưa đến hạn đóng đều được tính gửi tiết kiệm ở mọi phương án):\n✨ Ở kịch bản Cơ sở (mặt bằng tăng giá 11%/năm theo dữ liệu trung bình 10 năm TP.HCM), Celesta Gold tạo ra chênh lệch tài sản ròng rõ rệt nhờ cả tăng giá lẫn dòng tiền cho thuê.\n✨ Ở kịch bản Bất lợi (giả định 2 năm đầu đi ngang 0%, sau đó chỉ tăng 4%/năm và trống thuê 15%), bảng tính cũng chỉ thẳng biên độ an toàn để ${kh} tự cân nhắc.\n\n📌 Đây là mô phỏng theo giả định để tham khảo, không phải cam kết lợi nhuận. ${tone.ctaCheck}`
+            },
+            ha_tang_khu_nam: {
+                goal: 'Phân tích 12 đại công trình hạ tầng Khu Nam & dư địa mặt bằng giá',
+                text: isShort
+                    ? `${tone.greet}\n\n🌉 4 trục hạ tầng Khu Nam đang thay đổi trực tiếp mặt bằng kết nối quanh Celesta Gold (mặt tiền Nguyễn Hữu Thọ, cách Phú Mỹ Hưng 1,5 km):\n• Nâng cấp mở rộng Nguyễn Hữu Thọ lộ giới 60m (6–8 làn xe, dự kiến hoàn thành 2028).\n• Tuyến Metro số 4 theo quy hoạch có ga đi ngầm ngay trong KĐT Celesta City (dự kiến khởi công Q1/2027).\n• Cầu Thủ Thiêm 4 (dự kiến Q4/2028) & Cầu Phú Mỹ 2 (dự kiến 2029) kết nối trực tiếp Thủ Thiêm và hướng sân bay Long Thành.\n• Hầm chui Nguyễn Văn Linh – Nguyễn Hữu Thọ đã thông xe kỹ thuật.\n\n👉 ${tone.ctaCheck}`
+                    : `${tone.greet}\n\n🌉 ${tone.softOpen}\n\nNhiều nhà đầu tư quay lại quan sát Khu Nam giai đoạn này vì mặt bằng đơn giá cơ sở Celesta Gold đang quanh 98 triệu/m² (chưa VAT & KPBT), trong khi cụm hạ tầng trọng điểm đang lần lượt vào giai đoạn triển khai:\n• Trục Nguyễn Hữu Thọ mở rộng lộ giới 60m (6–8 làn xe), dự kiến hoàn thành năm 2028.\n• Tuyến Metro số 4 theo quy hoạch đi qua và đặt ga ngầm ngay trong Khu đô thị Celesta City (dự kiến khởi công Q1/2027).\n• Cầu Thủ Thiêm 4 (dự kiến Q4/2028), Cầu Phú Mỹ 2 và Cầu Cần Giờ (dự kiến 2029) mở khóa toàn bộ trục kết nối Đông – Nam.\n\nHạ tầng luôn là biến số thực tế nhất hỗ trợ thanh khoản trung hạn. ${tone.ctaCheck}`
+            },
+            phap_ly_lien_danh: {
+                goal: 'Bảo chứng liên danh 3 quốc gia Keppel – Phú Long – Nomura & Pháp lý hoàn chỉnh',
+                text: isShort
+                    ? `${tone.greet}\n\n🛡️ Điểm an tâm lớn nhất của Celesta Gold cho dòng vốn của ${kh}:\n• Liên danh 3 quốc gia: Keppel (Singapore) – Phú Long (Việt Nam) – Nomura Real Estate (Nhật Bản).\n• Pháp lý hoàn chỉnh: Đã có QH 1/500, GCN QSDĐ, văn bản miễn GPXD, nghiệm thu phần móng và Hợp đồng bảo lãnh từ VietinBank.\n• Tiến độ rõ ràng: Ký HĐMB dự kiến T12/2026 và bàn giao dự kiến T12/2027 (chỉ khoảng 1 năm xây dựng hoàn thiện).\n• Tổng thầu Coteccons, quản lý vận hành Savills Vietnam.\n\n👉 ${tone.ctaCheck}`
+                    : `${tone.greet}\n\n🛡️ Với bất động sản hình thành trong tương lai, pháp lý và năng lực chủ đầu tư luôn là màng lọc đầu tiên để bảo vệ vốn.\n\nTại Celesta Gold, ${kh} có thể kiểm chứng trực tiếp 3 lớp bảo chứng:\n✨ Liên danh phát triển 3 quốc gia: Keppel (Singapore — cấu trúc tài chính độc lập cho từng dự án), Phú Long và Nomura Real Estate (Nhật Bản).\n✨ Hồ sơ pháp lý đầy đủ: Đã hoàn tất QH 1/500, GCN QSDĐ, nghiệm thu phần ngầm/móng và có hợp đồng bảo lãnh của VietinBank.\n✨ Mốc tiến độ ngắn: Ký HĐMB dự kiến T12/2026 và bàn giao dự kiến T12/2027, đồng hành bởi Coteccons và Savills Vietnam.\n\nNếu ${kh} cần bộ trích lục tóm tắt pháp lý để xem kỹ trước, nhắn ${sale} gửi qua Zalo ngay nhé!`
+            },
+            kien_truc_tien_ich: {
+                goal: 'Sự khan hiếm 420 căn, 90% đơn/song lập, 4 căn/thang máy & 59 tiện ích',
+                text: isShort
+                    ? `${tone.greet}\n\n🏡 Vì sao Celesta Gold giữ được giá trị cho cả ở thực lẫn bán lại cho nhóm khách cao cấp?\n• Quy mô giới hạn chỉ 420 căn (2 tháp 25 tầng trên quỹ đất 1,28 ha) — mật độ cực thoáng.\n• 90% căn hộ thiết kế Đơn lập & Song lập có khe thoáng đối lưu gió, giảm khoảng 30% điện điều hòa.\n• Siêu riêng tư: Chỉ 4 căn/cụm thang máy/tầng, đại sảnh Grand Duplex cao 8m.\n• 59 tiện ích 4 tầng chuẩn xanh BCA Green Mark Gold: Hồ bơi điện phân muối khoáng 50m, Cầu trên không Golden Sky Bridge, Golf 3D.\n\n👉 ${tone.ctaCheck}`
+                    : `${tone.greet}\n\n🏡 ${tone.softOpen}\n\nĐiểm tạo nên sức hút lâu dài cho dòng ${layout} tại Celesta Gold không nằm ở số lượng, mà ở độ khan hiếm của thiết kế "Boutique Luxury":\n💎 Đúng 420 căn hộ trên toàn dự án, với tỷ lệ 90% căn Đơn lập & Song lập đón gió tự nhiên và chỉ 4 căn hộ cho mỗi cụm thang máy.\n💎 Đạt chứng nhận xanh BCA Green Mark Gold cùng hệ 59 tiện ích 4 tầng: Hồ bơi muối khoáng 50m chuẩn Olympic, Cầu đi bộ trên không Golden Sky Bridge, Phòng Golf 3D và Exclusive Lounge riêng biệt.\n\nNhững sản phẩm mật độ thấp và riêng tư như vậy luôn dễ giữ giá và dễ kén khách thuê chất lượng khi đi vào vận hành. ${tone.ctaCheck}`
+            },
+            lich_thanh_toan_htls: {
+                goal: 'Minh bạch 3 lịch thanh toán & Điều kiện Hỗ trợ lãi suất 3 năm',
+                text: isShort
+                    ? `${tone.greet}\n\n💳 Tóm tắt 3 lựa chọn dòng tiền tại Celesta Gold để ${kh} dễ cân đối:\n1. Lịch Chuẩn: Đóng giãn theo tiến độ (30% trước khi bàn giao dự kiến T12/2027), phù hợp giữ tiền linh hoạt.\n2. Lịch Nhanh: Thanh toán sớm nhận ưu đãi hoàn tiền theo chính sách từng thời điểm.\n3. Gói Hỗ trợ lãi suất 3 năm: Chủ đầu tư hỗ trợ 100% lãi suất đến 12 tháng sau bàn giao, trần lãi tối đa 6%/năm trong 12 tháng tiếp theo, ân hạn nợ gốc 36 tháng.\n\n📌 Mỗi gói đều có ưu và nhược điểm riêng về giá bán và dòng tiền sau ưu đãi. ${tone.ctaCheck}`
+                    : `${tone.greet}\n\n💳 Chọn đúng lịch thanh toán giúp tối ưu dòng tiền rất nhiều cho kế hoạch ${layout} của ${kh}.\n\nHiện Celesta Gold có 3 phương án để ${kh} linh hoạt chọn theo khẩu vị vốn:\n• Lịch Chuẩn (vốn tự có giãn tiến độ, đóng 30% trước mốc bàn giao dự kiến T12/2027): Cân bằng tốt nhất giữa an toàn và hiệu quả tài sản ròng theo giả định.\n• Lịch Nhanh: Phù hợp khi có sẵn dòng tiền nhàn rỗi muốn nhận ưu đãi hoàn tiền sớm.\n• Gói Vay ngân hàng: Chủ đầu tư hỗ trợ 100% lãi suất đến 12 tháng sau bàn giao, trần lãi tối đa 6%/năm trong 12 tháng tiếp theo, ân hạn nợ gốc 36 tháng (giúp vốn tự có ban đầu nhẹ hơn, cần tính trước phương án trả gốc lãi từ năm thứ 4).\n\n${sale} có thể gửi bảng so sánh 3 lịch này cho ${kh} xem trong 1 trang nhé!`
+            },
+            khai_thac_cho_thue: {
+                goal: 'Tiềm năng khai thác cho thuê Khu Nam & Dịch vụ vận hành Savills',
+                text: isShort
+                    ? `${tone.greet}\n\n🔑 Góc nhìn khai thác cho thuê thực tế quanh trục Nguyễn Hữu Thọ (cách Phú Mỹ Hưng 1,5 km):\n• Tệp khách thuê sẵn có: Chuyên gia nước ngoài, quản lý cấp cao làm việc tại Khu Nam, Quận 7 và trung tâm Quận 1.\n• Chuẩn vận hành Savills Vietnam, đại sảnh tách biệt lối giao hàng và 59 tiện ích nội khu giúp giữ tỷ lệ lấp đầy ổn định.\n• Tham chiếu dòng tiền thuê căn 2PN cơ sở khoảng 28 triệu/tháng (kịch bản thận trọng 24 triệu/tháng, trống 15%).\n\n👉 ${tone.ctaCheck}`
+                    : `${tone.greet}\n\n🔑 Bên cạnh câu chuyện tăng trưởng giá vốn theo hạ tầng, một yếu tố giúp nhà đầu tư yên tâm nắm giữ trung hạn là khả năng khai thác cho thuê ngay sau khi nhận nhà (dự kiến T12/2027).\n\nNằm cách ranh Phú Mỹ Hưng chỉ 1,5 km, Celesta Gold thừa hưởng trọn vẹn tệp khách thuê là chuyên gia nước ngoài và gia đình trẻ có thu nhập cao tại Khu Nam. Với chứng nhận xanh BCA Green Mark Gold, hồ bơi muối khoáng 50m và đơn vị vận hành quốc tế Savills Vietnam, mức thuê tham chiếu cho căn 2PN có thể đạt khoảng 28 triệu/tháng ở kịch bản cơ sở (hoặc 24 triệu/tháng trong kịch bản thận trọng).\n\n📌 Mọi số liệu cho thuê đều là ước tính tham khảo theo mặt bằng thị trường. ${tone.ctaCheck}`
+            }
+        };
+        return map[topicId] || map.so_sanh_tai_chinh;
+    }
+
+    function generateCustomer15Days(cfg) {
+        const kh = cfg.tenKhach ? `${cfg.danhXung} ${cfg.tenKhach}` : cfg.danhXung;
+        const sale = cfg.tenSale || 'em';
+        const tone = getToneHelpers(cfg.style, kh, sale, cfg.sdtSale);
+
+        // Đảm bảo luôn có đủ 4 chủ đề Educate cho Ngày 5, 7, 9, 11
+        const fallbackOrder = ['so_sanh_tai_chinh', 'ha_tang_khu_nam', 'phap_ly_lien_danh', 'kien_truc_tien_ich', 'lich_thanh_toan_htls', 'khai_thac_cho_thue'];
+        const eduTopics = [...cfg.topics];
+        for (const t of fallbackOrder) {
+            if (eduTopics.length >= 4) break;
+            if (!eduTopics.includes(t)) eduTopics.push(t);
+        }
+        const fourTopics = eduTopics.slice(0, 4);
+
+        const cards = [
+            // NGÀY 1 — NURTURE
+            {
+                id: 'THẺ 01', day: 'Ngày 1', stage: 'Nurture', stageClass: 'stage-nurture',
+                format: 'Tin nhắn Zalo 1-1',
+                goal: 'Mở đầu nhẹ nhàng, đồng cảm bối cảnh & không áp lực bán hàng',
+                text: cfg.style === 'ngan_gon'
+                    ? `${tone.greet}\n\n✨ ${sale} gửi lời chào đầu tuần tới ${kh}. Biết ${kh} đang ${cfg.kenhHienTai}, nên ${sale} không gửi brochure dài dòng mà chỉ xin phép chia sẻ dần những góc nhìn dữ liệu thực tế về phân khúc căn hộ Khu Nam (đặc biệt là dự án Celesta Gold của liên danh Keppel – Phú Long – Nomura).\n\n📌 Mục tiêu của ${sale} là giúp ${kh} có thêm một bảng đối chiếu khách quan để tự cân nhắc cho dòng ${cfg.layout}.\n\nKhi nào tiện, ${kh} cho ${sale} biết tiêu chí ưu tiên số 1 hiện tại của ${kh} là An toàn pháp lý, Dòng tiền thuê hay Dư địa hạ tầng nhé!`
+                    : `${tone.greet}\n\n✨ ${tone.softOpen}\n\nBiết ${kh} hiện đang ${cfg.kenhHienTai}, ${sale} hiểu giai đoạn này điều khách hàng cần nhất không phải là những lời giới thiệu màu hồng, mà là thông tin rõ ràng để đặt các lựa chọn lên cùng một bàn cân.\n\nTrong 2 tuần tới, cách ngày ${sale} sẽ gửi ngắn gọn từng góc nhìn cốt lõi về Celesta Gold (quy mô giới hạn 420 căn của liên danh Keppel – Phú Long – Nomura) — từ pháp lý, hạ tầng Khu Nam đến bài toán so sánh dòng vốn cho dòng ${cfg.layout}.\n\nNếu ${kh} đang ưu tiên tiêu chí nào nhất (an toàn vốn, đòn bẩy hay không gian sống), cứ nhắn ngắn 1 dòng để ${sale} lọc đúng thông tin gửi ${kh} nhé! 🙌`
+            },
+            // NGÀY 3 — NURTURE
+            {
+                id: 'THẺ 02', day: 'Ngày 3', stage: 'Nurture', stageClass: 'stage-nurture',
+                format: 'Tin nhắn Zalo 1-1',
+                goal: 'Khơi gợi góc nhìn thị trường Khu Nam & Sự khác biệt của sản phẩm mật độ thấp',
+                text: `${tone.greet}\n\n🏙️ Có một nghịch lý thú vị trên thị trường TP.HCM thời gian gần đây mà nhiều anh chị nhà đầu tư hay nhắc tới:\n\nKhi nguồn cung căn hộ cao tầng mật độ dày ở nhiều khu vực đã đẩy mặt bằng giá lên rất cao, dòng tiền thận trọng lại bắt đầu tìm về những dự án quy mô tinh gọn, pháp lý sạch và thời gian nhận nhà ngắn.\n\nTại mặt tiền Nguyễn Hữu Thọ (cách Phú Mỹ Hưng 1,5 km), Celesta Gold chọn hướng đi ngược số đông: chỉ đúng 420 căn hộ trên quỹ đất 1,28 ha, thời gian từ lúc ký HĐMB dự kiến (T12/2026) đến bàn giao dự kiến (T12/2027) chỉ khoảng 1 năm.\n\n💎 ${kh} đánh giá thế nào về xu hướng ưu tiên dự án bàn giao nhanh và mật độ thấp trong chu kỳ tới ạ?`
+            }
+        ];
+
+        // NGÀY 5, 7, 9, 11 — 4 BÀI EDUCATE THEO TOPICS KHÁCH CHỌN
+        const eduDays = ['Ngày 5', 'Ngày 7', 'Ngày 9', 'Ngày 11'];
+        fourTopics.forEach((tId, idx) => {
+            const built = buildTopicCard(tId, eduDays[idx], kh, sale, cfg.layout, cfg.kenhHienTai, tone, cfg.style);
+            cards.push({
+                id: `THẺ 0${idx + 3}`,
+                day: eduDays[idx],
+                stage: 'Educate',
+                stageClass: 'stage-educate',
+                format: 'Tin nhắn Zalo 1-1',
+                goal: built.goal,
+                text: built.text
+            });
+        });
+
+        // NGÀY 13 — CONVERT 1
+        cards.push({
+            id: 'THẺ 07', day: 'Ngày 13', stage: 'Convert', stageClass: 'stage-convert',
+            format: 'Tin nhắn Zalo 1-1 + Quà tặng',
+            goal: 'Đề xuất cá nhân hóa Báo cáo 1 trang theo đúng con số riêng của khách',
+            text: `${tone.greet}\n\n🎯 Sau mấy góc nhìn vừa qua về Celesta Gold, ${sale} xin phép đề xuất một bước rất thực tế để ${kh} dễ ra quyết định:\n\nThay vì nhìn các con số chung, ${sale} sẽ chạy riêng cho ${kh} một **Bản Báo Cáo So Sánh 1 Trang A4** cho dòng ${cfg.layout}, dựa trên chính 3 giả định của ${kh}:\n1️⃣ Mức tăng giá BĐS kỳ vọng (hoặc mức thận trọng nhất ${kh} muốn thử).\n2️⃣ Kênh đầu tư hiện tại ${kh} đang muốn so sánh trực tiếp.\n3️⃣ Thời điểm dự kiến nắm giữ hoặc bán lại.\n\n📊 Bảng tính thể hiện rõ cả kịch bản Cơ sở, Bất lợi và Điểm hòa vốn để ${kh} tham khảo minh bạch (không cam kết lợi nhuận).\n\n${kh} nhắn giúp ${sale} 3 con số đó để ${sale} gửi bản 1 trang qua Zalo trong 5 phút nhé!`
+        });
+
+        // NGÀY 15 — CONVERT 2
+        cards.push({
+            id: 'THẺ 08', day: 'Ngày 15', stage: 'Convert', stageClass: 'stage-convert',
+            format: 'Tin nhắn Zalo 1-1 + Lời mời',
+            goal: 'Mời trải nghiệm thực tế Nhà mẫu Celesta Avenue & Chốt bước tiếp theo',
+            text: `${tone.greet}\n\n🏡 Trăm nghe không bằng một lần trực tiếp cảm nhận không gian thực tế.\n\nNhà mẫu Celesta Gold tại Celesta Avenue (304–306–308 Nguyễn Hữu Thọ) hiện đã mở cửa đón khách tham quan. Khi ghé trực tiếp, ${kh} có thể:\n✨ Xem thực tế độ thoáng và vật liệu bàn giao của các layout 1PN–4PN.\n✨ Kiểm tra sa bàn tổng thể 6,2 ha và vị trí kết nối 1,5 km tới Phú Mỹ Hưng.\n✨ Ngồi lại 15 phút cùng ${sale} đối chiếu bảng tính dòng tiền và chọn mã căn phù hợp nhất với tầm nhìn của ${kh}.\n\n👉 ${tone.ctaMeet}\n${kh} thấy sáng thứ Bảy hay chiều Chủ nhật khung giờ nào thuận tiện hơn để ${sale} đăng ký lịch đón tiếp chu đáo ạ?`
+        });
+
+        return cards;
+    }
+
+    function generateAgent7Days(cfg) {
+        return [
+            {
+                id: 'THẺ 01', day: 'Ngày 1', stage: 'Nurture', stageClass: 'stage-nurture',
+                format: 'Bài viết chia sẻ tư duy',
+                goal: 'Đổi tư duy bán hàng: Từ "đoán giá" sang "đặt cùng số vốn lên bàn cân"',
+                text: `✨ ĐỪNG ĐOÁN GIÁ BĐS CÙNG KHÁCH ĐẦU TƯ — HÃY ĐẶT CÙNG SỐ VỐN LÊN BÀN CÂN!\n\nNhiều chuyên viên khi tư vấn Celesta Gold thường mất điểm vì sa vào tranh luận "giá sẽ tăng bao nhiêu %". Khách đầu tư kinh nghiệm không tin lời hứa suông — họ chỉ tin vào con số họ tự kiểm chứng.\n\n🔑 Tư duy tư vấn chuẩn chuyên gia:\n• Không hứa hẹn hay cam kết lợi nhuận.\n• Đặt cùng một số vốn vào Celesta Gold và kênh khách đang giữ (tiết kiệm, chứng khoán, BĐS khu khác).\n• Minh bạch cả kịch bản Cơ sở lẫn Bất lợi, rồi để khách tự nhìn vào Điểm hòa vốn.\n\n👉 Hôm nay, hãy thử mở cuộc trò chuyện với 1 khách ấm bằng câu hỏi: "Nếu đặt cùng 7,84 tỷ lên bàn cân 4 năm, anh/chị muốn em so sánh với kênh nào nhất?"`
+            },
+            {
+                id: 'THẺ 02', day: 'Ngày 2', stage: 'Educate', stageClass: 'stage-educate',
+                format: 'Carousel (5–7 slide)',
+                goal: 'Giải mã Nguyên tắc So sánh Công bằng & Điểm hòa vốn',
+                text: `📊 CAROUSEL ĐÀO TẠO: 3 NGUYÊN TẮC VÀNG KHI SO SÁNH ĐẦU TƯ CELESTA GOLD\n\nSlide 1 (Bìa): Tại sao khách hàng gật gù ngay khi xem bảng so sánh 1 trang?\nSlide 2: Nguyên tắc cùng mốc vốn — Gửi tiết kiệm / Chứng khoán chỉ nhận đúng số tiền, đúng ngày đóng của Gold.\nSlide 3: Tiền nhàn rỗi chưa đến hạn đóng đều được tính lãi kép tiết kiệm ở MỌI phương án.\nSlide 4: Luôn trình bày Kịch bản Bất lợi (giá đi ngang 2 năm đầu, trống thuê 15%) để xây dựng niềm tin tuyệt đối.\nSlide 5: Điểm hòa vốn là "vũ khí" giúp khách tự ra quyết định thay vì bị thuyết phục.\n\n📌 Lưu ý: Mọi phép tính luôn ghi rõ là theo giả định để tham khảo. Anh/chị lưu bộ slide này để luyện trước khi gặp khách nhé!`
+            },
+            {
+                id: 'THẺ 03', day: 'Ngày 3', stage: 'Educate', stageClass: 'stage-educate',
+                format: 'Infographic',
+                goal: 'Tóm gọn Bảo chứng 3 Quốc gia & 12 Đại công trình Hạ tầng Khu Nam',
+                text: `🌉 INFOGRAPHIC: 2 LỚP GIÁ TRỊ CỐT LÕI CỦA CELESTA GOLD MỌI SALE PHẢI THUỘC LÒNG\n\n1️⃣ Lớp Pháp lý & Bảo chứng 3 Quốc gia:\n• Keppel (Singapore) – Phú Long (Việt Nam) – Nomura (Nhật Bản).\n• Đầy đủ QH 1/500, GCN QSDĐ, nghiệm thu móng, VietinBank bảo lãnh.\n• Ký HĐMB dự kiến T12/2026, bàn giao dự kiến T12/2027.\n\n2️⃣ Lớp Hạ tầng Khu Nam (theo quy hoạch & tiến độ dự kiến):\n• Mở rộng Nguyễn Hữu Thọ lộ giới 60m (dự kiến 2028).\n• Metro số 4 có ga ngầm ngay KĐT Celesta City (dự kiến khởi công Q1/2027).\n• Cầu Thủ Thiêm 4 (dự kiến Q4/2028), Cầu Phú Mỹ 2 & Cầu Cần Giờ (dự kiến 2029).\n\n👉 Comment "INFOGRAPHIC" bên dưới để nhận ảnh độ phân giải cao lưu vào điện thoại tư vấn ngay!`
+            },
+            {
+                id: 'THẺ 04', day: 'Ngày 4', stage: 'Educate', stageClass: 'stage-educate',
+                format: 'Video ngắn (45 giây)',
+                goal: 'Kịch bản quay clip nhanh về 420 căn, 90% đơn/song lập & 59 tiện ích',
+                text: `🎬 KỊCH BẢN VIDEO NGẮN 45 GIÂY CHO ĐẠI LÝ ĐĂNG ZALO / REELS\n\n• 0–5s (Hook): "Vì sao giữa hàng chục dự án, giới đầu tư kỹ tính lại chú ý đến một dự án chỉ có đúng 420 căn tại Khu Nam?"\n• 5–20s (Kiến trúc): "Celesta Gold sở hữu 90% căn hộ Đơn lập & Song lập, chỉ 4 căn/cụm thang máy và đạt chứng nhận xanh BCA Green Mark Gold."\n• 20–35s (Tiện ích): "59 tiện ích 4 tầng gồm hồ bơi muối khoáng 50m, cầu trên không Golden Sky Bridge, phòng Golf 3D và vận hành bởi Savills Vietnam."\n• 35–45s (CTA): "Nhắn tin ngay để nhận bản phân tích 1 trang so sánh dòng tiền theo đúng ngân sách của anh/chị!"\n\n👉 Thử quay 1 clip 45 giây bằng chính điện thoại hôm nay và gửi vào nhóm để nhận góp ý nhé!`
+            },
+            {
+                id: 'THẺ 05', day: 'Ngày 5', stage: 'Educate', stageClass: 'stage-educate',
+                format: 'Case Study',
+                goal: 'Diễn đạt chuẩn tuân thủ về 3 lịch thanh toán & Gói HTLS 3 năm',
+                text: `💎 CASE STUDY: TƯ VẤN ĐÚNG BẢN CHẤT GÓI HỖ TRỢ LÃI SUẤT 3 NĂM\n\nNhiều sale hay nói nhầm là "miễn lãi 2 năm" hoặc "vay đòn bẩy lời cực đại". Nói vậy vừa sai quy chuẩn, vừa dễ mất lòng tin với khách sành sỏi!\n\n✅ Cách diễn đạt chuẩn & chuyên nghiệp:\n• Chính sách: Chủ đầu tư hỗ trợ 100% lãi suất đến 12 tháng sau bàn giao, trần lãi tối đa 6%/năm trong 12 tháng tiếp theo, ân hạn nợ gốc 36 tháng.\n• Bản chất tài chính: Giúp giảm vốn tự có ban đầu xuống nhẹ hơn (20% đến khi nhận nhà), nhưng cần nhắc khách tính trước chênh lệch giá gói vay (+5%) và dòng tiền trả gốc lãi từ tháng 37.\n\n📌 Nói thẳng ưu – nhược điểm ngay từ đầu chính là cách nhanh nhất để khách tin tưởng tuyệt đối!`
+            },
+            {
+                id: 'THẺ 06', day: 'Ngày 6', stage: 'Convert', stageClass: 'stage-convert',
+                format: 'Kịch bản Roleplay',
+                goal: 'Xử lý từ chối: "Để tiền gửi tiết kiệm cho an toàn, giờ mua BĐS sợ chôn vốn"',
+                text: `🎯 KỊCH BẢN ROLEPLAY: XỬ LÝ KHÁCH CHỈ MUỐN GỬI TIẾT KIỆM\n\nKhách: "Thôi anh để 8 tỷ gửi tiết kiệm 7%/năm cho chắc, mua BĐS lỡ thị trường đứng thì sao?"\n\nChuyên viên (Bước 1 - Đồng cảm): "Dạ em hoàn toàn hiểu góc nhìn ưu tiên an toàn của anh. Gửi tiết kiệm đúng là giữ gốc rất chắc."\n\nChuyên viên (Bước 2 - Mở khung Điểm hòa vốn): "Em không khuyên anh rút hết tiền, em chỉ xin phép gửi anh bảng tính 1 trang đặt cùng 7,84 tỷ lên bàn cân 4 năm (theo giả định). Ngay cả khi tính kịch bản bất lợi, anh sẽ thấy rõ Celesta Gold chỉ cần tăng khoảng hơn 5%/năm là hòa vốn gửi tiết kiệm — bằng một nửa mức trung bình 10 năm của TP.HCM."\n\n👉 Anh/chị bắt cặp luyện thoại câu này 3 lần trong hôm nay nhé!`
+            },
+            {
+                id: 'THẺ 07', day: 'Ngày 7', stage: 'Convert', stageClass: 'stage-convert',
+                format: 'Thử thách thực chiến 48h',
+                goal: 'Hành động ngay: Gửi 3 báo cáo 1 trang cá nhân hóa & đặt lịch Nhà mẫu',
+                text: `🚀 THỬ THÁCH THỰC CHIẾN 48 GIỜ CÙNG CELESTA GOLD!\n\nKiến thức chỉ tạo ra hoa hồng khi chuyển thành hành động. Trong 48 giờ tới, mỗi chuyên viên hãy hoàn thành đúng 3 đầu việc:\n1️⃣ Chọn 3 khách hàng ấm đang có sẵn vốn hoặc đang cân nhắc Khu Nam.\n2️⃣ Dùng Web App xuất 3 bản Báo cáo 1 trang cá nhân hóa đúng tên và ngân sách của từng khách.\n3️⃣ Gửi kèm tin nhắn Zalo mời tham quan Nhà mẫu Celesta Avenue (304–306–308 Nguyễn Hữu Thọ).\n\n🏆 Hoàn thành 3 khách, chụp ảnh báo cáo (che tên khách) gửi lên nhóm để cùng chia sẻ phản hồi thực tế. Chúc cả đội bùng nổ lịch hẹn cuối tuần này! 🔥`
+            }
+        ];
+    }
+
+    function buildLeadMagnets(cfg) {
+        const kh = cfg.tenKhach ? `${cfg.danhXung} ${cfg.tenKhach}` : cfg.danhXung;
+        const sale = cfg.tenSale || 'em';
+        return [
+            {
+                title: 'Mẫu 1: Tin nhắn Zalo gửi kèm "Báo cáo So sánh Đầu tư 1 Trang A4"',
+                text: `Chào ${kh}, như đã trao đổi, ${sale} gửi ${kh} bản Báo cáo So sánh 1 trang A4 dành riêng cho phương án ${cfg.layout} tại Celesta Gold.\n\nBảng tính đã đối chiếu trên cùng số vốn cho cả 3 kịch bản (Cơ sở – Biên cao – Bất lợi) và thể hiện rõ Điểm hòa vốn để ${kh} dễ tự đánh giá (mọi số liệu theo giả định tham khảo, không phải cam kết lợi nhuận).\n\n${kh} xem qua có chỗ nào muốn điều chỉnh lại theo góc nhìn riêng thì nhắn ${sale} cập nhật ngay nhé! 📊`
+            },
+            {
+                title: 'Mẫu 2: Tin nhắn Zalo gửi kèm "Bộ Tóm tắt Pháp lý & Mặt bằng 8 Layout"',
+                text: `Chào ${kh}, ${sale} gửi thêm bộ hồ sơ tóm tắt pháp lý Celesta Gold (liên danh Keppel – Phú Long – Nomura, bảo lãnh VietinBank) kèm mặt bằng chi tiết dòng ${cfg.layout} để ${kh} xem trước trên điện thoại cho tiện.\n\nĐiểm đáng chú ý nhất trên mặt bằng là 90% căn thiết kế đơn/song lập và chỉ 4 căn/cụm thang máy. ${kh} thích hướng view hay khoảng tầng nào cứ nhắn để ${sale} lọc sẵn giúp ${kh} nhé! 🏡`
+            },
+            {
+                title: 'Mẫu 3: Tin nhắn Zalo gửi kèm "Thư mời Trải nghiệm Nhà mẫu Celesta Avenue"',
+                text: `Chào ${kh}, tuần này Nhà mẫu Celesta Gold tại Celesta Avenue (304–306–308 Nguyễn Hữu Thọ) có khung giờ đón khách riêng khá yên tĩnh.\n\n${sale} xin phép mời ${kh} ghé 30 phút xem trực tiếp sa bàn, trải nghiệm nhà mẫu và đối chiếu chi tiết 3 lịch thanh toán. ${kh} nhắn giúp ${sale} khung giờ tiện nhất để ${sale} đăng ký tiếp đón chu đáo ạ! ✨`
+            }
+        ];
+    }
+
+    function generateContentPlan() {
+        const cfg = {
+            mode: document.getElementById('modeSelect').value,
+            persona: document.getElementById('personaSelect').value,
+            danhXung: document.getElementById('danhXung').value,
+            tenKhach: (document.getElementById('tenKhach').value || '').trim(),
+            layout: document.getElementById('layoutSelect').value,
+            kenhHienTai: (document.getElementById('kenhHienTai').value || 'tìm hiểu kênh giữ tài sản trung hạn').trim(),
+            tenSale: (document.getElementById('tenSale').value || 'em').trim(),
+            sdtSale: (document.getElementById('sdtSale').value || '').trim(),
+            style: selectedStyle,
+            topics: selectedTopics
+        };
+
+        const cards = cfg.mode === 'daily_7' ? generateAgent7Days(cfg) : generateCustomer15Days(cfg);
+        const magnets = buildLeadMagnets(cfg);
+        generatedPlan = { cfg, cards, magnets, dateStamp: getDateStamp() };
+
+        const targetLabel = cfg.mode === 'daily_7'
+            ? 'Chuỗi 7 Ngày Đào Tạo Đại Lý Celesta Gold'
+            : `Chuỗi 15 Ngày (8 Thẻ Zalo) — ${cfg.danhXung}${cfg.tenKhach ? ' ' + cfg.tenKhach : ''}`;
+        document.getElementById('resultHeadline').textContent = targetLabel;
+        document.getElementById('funnelBadge').textContent = cfg.mode === 'daily_7'
+            ? '1 Nurture · 4 Educate · 2 Convert'
+            : '2 Nurture · 4 Educate · 2 Convert';
+
+        // Render Phần 1: Bảng lộ trình
+        document.getElementById('roadmapTableBody').innerHTML = cards.map((c, idx) => `
+            <tr>
+                <td><strong>${c.day}</strong></td>
+                <td><span class="stage-badge ${c.stageClass}">${c.stage}</span></td>
+                <td>${c.format}</td>
+                <td>${c.goal}</td>
+                <td style="text-align:center;" id="wc_row_${idx}">${countWords(c.text)} từ</td>
+            </tr>
+        `).join('');
+
+        // Render Phần 2: Thẻ bài đăng độc lập
+        document.getElementById('cardsGrid').innerHTML = cards.map((c, idx) => `
+            <div class="post-card">
+                <div class="post-card-head">
+                    <div class="post-card-title">${c.id} | ${c.day.toUpperCase()} – ${c.stage.toUpperCase()}</div>
+                    <div class="post-card-meta">
+                        <span class="stage-badge ${c.stageClass}">${c.format}</span>
+                        <span class="word-count" id="wc_card_${idx}">${countWords(c.text)} từ</span>
+                    </div>
+                </div>
+                <div class="post-card-body" id="card_text_${idx}" contenteditable="true" oninput="onCardEdit(${idx})">${escapeHtml(c.text)}</div>
+                <div class="post-card-foot">
+                    <span class="edit-hint">Bấm vào chữ để sửa trực tiếp</span>
+                    <button type="button" class="btn-copy-card" id="btn_copy_${idx}" onclick="copySingleCard(${idx})">📋 Copy dán Zalo</button>
+                </div>
+            </div>
+        `).join('');
+
+        // Render Phần 3: Lead Magnets
+        document.getElementById('magnetList').innerHTML = magnets.map((m, idx) => `
+            <div class="magnet-box">
+                <div class="magnet-head">
+                    <h4>${m.title}</h4>
+                    <button type="button" class="btn-copy-card" id="btn_mag_${idx}" onclick="copyMagnet(${idx})">📋 Copy mẫu này</button>
+                </div>
+                <div class="magnet-text" id="mag_text_${idx}">${escapeHtml(m.text)}</div>
+            </div>
+        `).join('');
+
+        document.getElementById('outputSection').style.display = 'block';
+        document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+        return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function onCardEdit(idx) {
+        const el = document.getElementById(`card_text_${idx}`);
+        const txt = el.innerText;
+        generatedPlan.cards[idx].text = txt;
+        const wc = countWords(txt);
+        document.getElementById(`wc_card_${idx}`).textContent = `${wc} từ`;
+        document.getElementById(`wc_row_${idx}`).textContent = `${wc} từ`;
+    }
+
+    function copySingleCard(idx) {
+        const txt = document.getElementById(`card_text_${idx}`).innerText.trim();
+        navigator.clipboard.writeText(txt).then(() => {
+            const btn = document.getElementById(`btn_copy_${idx}`);
+            const old = btn.textContent;
+            btn.textContent = '✓ Đã Copy sạch!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1800);
+        });
+    }
+
+    function copyMagnet(idx) {
+        const txt = document.getElementById(`mag_text_${idx}`).innerText.trim();
+        navigator.clipboard.writeText(txt).then(() => {
+            const btn = document.getElementById(`btn_mag_${idx}`);
+            const old = btn.textContent;
+            btn.textContent = '✓ Đã Copy!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1800);
+        });
+    }
+
+    function copyAllCards() {
+        if (!generatedPlan) return;
+        const full = generatedPlan.cards.map(c =>
+            `=== ${c.id} | ${c.day} – ${c.stage} (${c.format}) ===\n${c.text}`
+        ).join('\n\n----------------------------------------\n\n');
+        navigator.clipboard.writeText(full).then(() => {
+            alert('Đã copy toàn bộ chuỗi bài vào bộ nhớ tạm!');
+        });
+    }
+
+    function downloadWordCards() {
+        if (!generatedPlan) return;
+        const { cfg, cards, magnets, dateStamp } = generatedPlan;
+        const targetSlug = cfg.mode === 'daily_7'
+            ? '7_Ngay_Dai_Ly'
+            : ('15_Ngay_' + (cfg.tenKhach || 'KhachHang').replace(/[^a-zA-Z0-9]/g, '_'));
+        const filename = `Ke_Hoach_Content_Celesta_Gold_${targetSlug}_${dateStamp}.doc`;
+
+        const roadmapRows = cards.map(c => `
+            <tr>
+                <td><strong>${c.day}</strong></td>
+                <td>${c.stage}</td>
+                <td>${c.format}</td>
+                <td>${c.goal}</td>
+                <td style="text-align:center;">${countWords(c.text)}</td>
+            </tr>
+        `).join('');
+
+        const cardsDocHtml = cards.map(c => `
+            <p style="font-size:9.5pt; font-weight:bold; color:#1B365D; margin:12pt 0 4pt;">${c.id} | ${c.day.toUpperCase()} – ${c.stage.toUpperCase()} – ${c.format.toUpperCase()}</p>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:10pt;">
+                <tr>
+                    <td style="border:1.5pt solid #9A7336; background:#FFFDF9; padding:10pt 12pt; font-size:10pt; line-height:1.45; color:#1E293B;">
+                        ${escapeHtml(c.text).replace(/\n/g, '<br>')}
+                    </td>
+                </tr>
+            </table>
+        `).join('');
+
+        const magnetsDocHtml = magnets.map(m => `
+            <p style="font-size:9.5pt; font-weight:bold; color:#9A7336; margin:8pt 0 3pt;">${m.title}</p>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:8pt;">
+                <tr>
+                    <td style="border:1pt solid #CBD5E1; background:#F8FAFC; padding:8pt 10pt; font-size:9.5pt; line-height:1.4;">
+                        ${escapeHtml(m.text).replace(/\n/g, '<br>')}
+                    </td>
+                </tr>
+            </table>
+        `).join('');
+
+        const docHtml = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="utf-8">
+                <title>${filename}</title>
+                <style>
+                    @page { size: A4 portrait; margin: 1.4cm; }
+                    body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; color: #2C3E50; font-size: 10pt; }
+                    h1 { font-size: 15pt; color: #1B365D; margin-bottom: 4pt; }
+                    h2 { font-size: 11.5pt; color: #1B365D; border-bottom: 1.5pt solid #9A7336; padding-bottom: 3pt; margin-top: 14pt; }
+                    table.roadmap { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 9pt; }
+                    table.roadmap th { background: #1B365D; color: #FFFFFF; padding: 5pt; border: 1pt solid #CBD5E1; text-align: left; }
+                    table.roadmap td { padding: 5pt; border: 1pt solid #CBD5E1; }
+                    .disclaimer { font-size: 8.5pt; color: #64748B; font-style: italic; margin-top: 14pt; border-top: 1pt solid #CBD5E1; padding-top: 6pt; }
+                </style>
+            </head>
+            <body>
+                <p style="font-size:8.5pt; font-weight:bold; color:#9A7336;">KẾ HOẠCH CONTENT MARKETING & BỘ THẺ ZALO · DỰ ÁN CELESTA GOLD (${dateStamp})</p>
+                <h1>${document.getElementById('resultHeadline').textContent}</h1>
+                <p style="font-size:9pt; color:#475569;"><strong>Sản phẩm quan tâm:</strong> ${cfg.layout} · <strong>Bối cảnh:</strong> ${cfg.kenhHienTai}</p>
+
+                <h2>PHẦN 1: BẢNG LỘ TRÌNH TỔNG QUAN</h2>
+                <table class="roadmap">
+                    <thead><tr><th>Lịch gửi</th><th>Tầng</th><th>Định dạng</th><th>Mục tiêu & Góc tiếp cận</th><th>Số từ</th></tr></thead>
+                    <tbody>${roadmapRows}</tbody>
+                </table>
+
+                <h2>PHẦN 2: HỆ THỐNG THẺ BÀI ĐĂNG ĐỘC LẬP (SẠCH 100% ĐỂ COPY-PASTE)</h2>
+                ${cardsDocHtml}
+
+                <h2>PHẦN 3: BỘ QUÀ TẶNG & MẪU TIN NHẮN ZALO GỬI KÈM TÀI LIỆU</h2>
+                ${magnetsDocHtml}
+
+                <div class="disclaimer">Nội dung tham khảo theo giả định và góc nhìn cá nhân của Chuyên viên tư vấn / Đại lý. Không phải tài liệu chính thức hay cam kết lợi nhuận từ Chủ đầu tư.</div>
+            </body>
+            </html>
+        `;
+
+        const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function exportExcelSchedule() {
+        if (!generatedPlan || typeof XLSX === 'undefined') {
+            alert('Vui lòng tạo bộ thẻ trước (và đảm bảo có kết nối mạng để tải thư viện Excel).');
+            return;
+        }
+        const { cfg, cards, magnets, dateStamp } = generatedPlan;
+        const wb = XLSX.utils.book_new();
+
+        const rows = [
+            ['KẾ HOẠCH CONTENT MKT & LỊCH GỬI ZALO — CELESTA GOLD', '', '', '', '', ''],
+            ['Đối tượng', document.getElementById('resultHeadline').textContent, 'Ngày lập', dateStamp, '', ''],
+            ['Lịch gửi', 'Mã thẻ', 'Tầng phễu', 'Định dạng', 'Mục tiêu', 'Nội dung sạch (Copy dán Zalo)'],
+            ...cards.map(c => [c.day, c.id, c.stage, c.format, c.goal, c.text])
+        ];
+        const ws1 = XLSX.utils.aoa_to_sheet(rows);
+        ws1['!cols'] = [{ wch: 10 }, { wch: 10 }, { wch: 12 }, { wch: 22 }, { wch: 36 }, { wch: 80 }];
+        XLSX.utils.book_append_sheet(wb, ws1, '1. Lich gui Zalo');
+
+        const magRows = [
+            ['MẪU TIN NHẮN ZALO GỬI KÈM TÀI LIỆU (LEAD MAGNETS)', ''],
+            ['Tên mẫu', 'Nội dung tin nhắn'],
+            ...magnets.map(m => [m.title, m.text])
+        ];
+        const ws2 = XLSX.utils.aoa_to_sheet(magRows);
+        ws2['!cols'] = [{ wch: 42 }, { wch: 80 }];
+        XLSX.utils.book_append_sheet(wb, ws2, '2. Mau gui tai lieu');
+
+        const targetSlug = cfg.mode === 'daily_7' ? 'DaiLy' : (cfg.tenKhach || 'KhachHang').replace(/[^a-zA-Z0-9]/g, '_');
+        XLSX.writeFile(wb, `Lich_Content_Celesta_Gold_${targetSlug}_${dateStamp}.xlsx`);
+    }
+</script>
+</body>
+</html>
