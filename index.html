@@ -1747,36 +1747,18 @@
     // DANH SÁCH 11 TÀI LIỆU NAM CHÂM HÚT LEADS TRONG THƯ MỤC lead-magnet/
     // =========================================================================
     const GITHUB_LEAD_MAGNET_FILES = [
+        // TODO: thêm lại 3 nam châm NCHL (Checklist mua để ở, mua để thuê, 12 hạ tầng) khi tệp đã được tải lên thư mục lead-magnet/ (tên không dấu).
         {
-            file: 'NCHL - Checklist cho khách mua để ở.png',
-            altFiles: ['NCHL - Checklist cho khach mua de o.png', 'NCHL-Checklist-mua-de-o.png'],
-            category: 'o_thuc',
-            title: 'Checklist cho khách hàng mua để ở (Celesta Gold)',
-            summary: 'Bộ tiêu chí kiểm tra không gian sống, mật độ thang máy 4 căn/sảnh, thiết kế 90% đơn/song lập và hệ 59 tiện ích 4 tầng dành cho gia đình mua ở thực.'
-        },
-        {
-            file: 'NCHL - Checklist cho khách mua để thuê.png',
-            altFiles: ['NCHL - Checklist cho khach mua de thue.png', 'NCHL-Checklist-mua-de-thue.png'],
-            category: 'dau_tu',
-            title: 'Checklist cho khách hàng mua để thuê & đầu tư',
-            summary: 'Bộ tiêu chí đánh giá khả năng khai thác cho thuê chuyên gia Khu Nam, vị trí cách Phú Mỹ Hưng 1,5 km và chuẩn vận hành Savills Vietnam.'
-        },
-        {
-            file: 'NCHL 12 hạ tầng.png',
-            altFiles: ['NCHL 12 ha tang.png', 'NCHL-12-ha-tang.png'],
-            category: 'dau_tu',
-            title: 'Infographic 12 Đại công trình Hạ tầng Khu Nam (2026–2029)',
-            summary: 'Bản đồ trực quan 12 công trình trọng điểm: mở rộng Nguyễn Hữu Thọ 60m, Metro số 4, Cầu Thủ Thiêm 4, Cầu Phú Mỹ 2, Cầu Cần Giờ...'
-        },
-        {
-            file: 'Bảng thông số Gold.png',
-            altFiles: ['Bang thong so Gold.png', 'Bang-thong-so-Gold.png'],
+            file: 'Bảng thông số.png',
+            path: 'lead-magnet/bang-thong-so.png',
+            altFiles: [],
             category: 'all',
             title: 'Bảng thông số kỹ thuật chuẩn dự án Celesta Gold',
             summary: 'Tổng hợp đầy đủ thông số quy mô 420 căn, 2 tháp 25 tầng, 8 layout 1PN–4PN, liên danh Keppel – Phú Long – Nomura và mốc bàn giao dự kiến T12/2027.'
         },
         {
-            file: 'Celesta-Gold_Testimonial-Linh.pdf',
+            file: 'Celesta-Gold_Testimonial-B-Linh-Rise_v4.pdf',
+            path: 'lead-magnet/testimonial-b-linh-rise-v4.pdf',
             altFiles: [],
             category: 'all',
             title: 'Hồ sơ Câu chuyện & Góc nhìn Khách hàng thực tế (PDF)',
@@ -1784,20 +1766,23 @@
         },
         {
             file: 'Poster 1 - Góc nhìn đầu tư.png',
-            altFiles: ['Poster 1 - Goc nhin dau tu.png', 'Poster-1-Goc-nhin-dau-tu.png'],
+            path: 'lead-magnet/poster-1-goc-nhin-dau-tu.png',
+            altFiles: [],
             category: 'dau_tu',
             title: 'Poster 1 — Góc nhìn đầu tư trung hạn Nam Sài Gòn',
             summary: 'Poster trực quan phân tích biên độ an toàn và tư duy đặt cùng số vốn lên bàn cân.'
         },
         {
             file: 'Poster 2 - Thiết kế dự án.png',
-            altFiles: ['Poster 2 - Thiet ke du an.png', 'Poster-2-Thiet-ke-du-an.png'],
+            path: 'lead-magnet/poster-2-thiet-ke-du-an.png',
+            altFiles: [],
             category: 'o_thuc',
             title: 'Poster 2 — Thiết kế kiến trúc Boutique Luxury 420 căn',
             summary: 'Điểm nhấn kiến trúc Neo-Tropicalia, đại sảnh Grand Duplex cao 8m và chứng nhận xanh BCA Green Mark Gold.'
         },
         {
             file: 'Poster_Bai-1_Vi-vo-chot_v8.png',
+            path: 'lead-magnet/Poster_Bai-1_Vi-vo-chot_v8.png',
             altFiles: [],
             category: 'all',
             title: 'Poster Bài 1 — Điểm chạm quyết định đầu tư',
@@ -1805,6 +1790,7 @@
         },
         {
             file: 'Poster_Bai-2_Cai-chu-thoang_v8.png',
+            path: 'lead-magnet/Poster_Bai-2_Cai-chu-thoang_v8.png',
             altFiles: [],
             category: 'o_thuc',
             title: 'Poster Bài 2 — Thiết kế khe thoáng đối lưu gió tự nhiên',
@@ -1812,6 +1798,7 @@
         },
         {
             file: 'Poster_Bai-3_Song-trong-resort_v8.png',
+            path: 'lead-magnet/Poster_Bai-3_Song-trong-resort_v8.png',
             altFiles: [],
             category: 'o_thuc',
             title: 'Poster Bài 3 — Trải nghiệm sống chuẩn Resort mỗi ngày',
@@ -1819,6 +1806,7 @@
         },
         {
             file: 'Poster_Bai-4_Ky-vong-va-thuc-te_v8.png',
+            path: 'lead-magnet/Poster_Bai-4_Ky-vong-va-thuc-te_v8.png',
             altFiles: [],
             category: 'dau_tu',
             title: 'Poster Bài 4 — Kỳ vọng và Thực tế bài toán dòng tiền',
@@ -2948,6 +2936,10 @@
         const names = [fileName, ...(item && item.altFiles ? item.altFiles : [])];
         const folders = ['', 'leads-magnet/', 'lead-magnet/', 'lead-magnets/', 'Images/', 'images/'];
         const urls = [];
+        if (item && item.path) {
+            // Đường dẫn không dấu trong thư mục lead-magnet/ (ưu tiên số 1)
+            urls.push(item.path.split('/').map(encodeURIComponent).join('/'));
+        }
         names.forEach(fn => {
             const nfc = encodeURIComponent(fn.normalize('NFC'));
             const nfd = encodeURIComponent(fn.normalize('NFD'));
