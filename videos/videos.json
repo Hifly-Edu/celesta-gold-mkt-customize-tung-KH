@@ -1,1 +1,58 @@
-
+[
+  {
+    "id": "yt_celesta_01",
+    "platform": "YouTube",
+    "category": "all",
+    "title": "KHÁM PHÁ TRIẾT LÝ WELLBEING TRONG THIẾT KẾ CẢNH QUAN",
+    "youtubeUrl": "https://www.youtube.com/watch?v=5HetjP7vXYE",
+    "summary": "Video chính thức từ kênh YouTube Celesta Gold."
+  },
+  {
+    "id": "yt_celesta_02",
+    "platform": "YouTube",
+    "category": "all",
+    "title": "CHẤT SỐNG VÀNG “PURE GOLD LIVING” TỪ TRIẾT LÝ THIẾT KẾ BỀN VỮNG",
+    "youtubeUrl": "https://www.youtube.com/watch?v=oohAO2PZ8IA",
+    "summary": "Video chính thức từ kênh YouTube Celesta Gold."
+  },
+  {
+    "id": "yt_celesta_03",
+    "platform": "YouTube",
+    "category": "all",
+    "title": "GIẢI MÃ 10 ĐIỂM ĐẮT GIÁ TẠO NÊN CHUẨN SỐNG VÀNG PURE GOLD LIVING TẠI TRUNG TÂM NAM SÀI GÒN",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PxKi37ZDsNY",
+    "summary": "Video chính thức từ kênh YouTube Celesta Gold."
+  },
+  {
+    "id": "yt_celesta_04",
+    "platform": "YouTube",
+    "category": "all",
+    "title": "DẤU ẤN KIẾN TRÚC \"THÀNH PHỐ VÀNG\" TẠI CELESTA GOLD",
+    "youtubeUrl": "https://www.youtube.com/watch?v=G3tAl5l-V4A&t=11s",
+    "summary": "Video chính thức từ kênh YouTube Celesta Gold."
+  },
+  {
+    "id": "yt_celesta_05",
+    "platform": "YouTube",
+    "category": "all",
+    "title": "NHÌN LẠI THỜI KHẮC \"CHẤT SỐNG VÀNG\" CHÍNH THỨC LỘ DIỆN!",
+    "youtubeUrl": "https://www.youtube.com/watch?v=-2s_33FPHj8",
+    "summary": "Video chính thức từ kênh YouTube Celesta Gold."
+  },
+  {
+    "id": "yt_celesta_06",
+    "platform": "YouTube",
+    "category": "all",
+    "title": "TỌA ĐỘ VÀNG CELESTA GOLD – NƠI VỊ THẾ VƯƠN TẦM",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Hklp3YwNJNo",
+    "summary": "Video chính thức từ kênh YouTube Celesta Gold."
+  },
+  {
+    "id": "yt_celesta_07",
+    "platform": "YouTube",
+    "category": "all",
+    "title": "CELESTA GOLD: NƠI “CHẤT SỐNG VÀNG” ĐANG HIỆN HỮU",
+    "youtubeUrl": "https://www.youtube.com/watch?v=odAws-Hdtgo",
+    "summary": "Video chính thức từ kênh YouTube Celesta Gold."
+  }
+]

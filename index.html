@@ -1854,7 +1854,7 @@
     }
 
     function loadGithubYoutubeVideos() {
-        const paths = ['lead-magnet/videos.json', 'lead-magnets/videos.json', './videos.json'];
+        const paths = ['videos/videos.json', 'lead-magnet/videos.json', 'lead-magnets/videos.json', './videos.json'];
         let i = 0;
         function tryNext() {
             if (i >= paths.length) return;
@@ -1863,7 +1863,11 @@
                 .then(data => {
                     const list = Array.isArray(data) ? data : (data && Array.isArray(data.videos) ? data.videos : null);
                     if (list && list.length > 0) {
-                        githubYoutubeVideos = list.filter(v => v && v.youtubeUrl);
+                        // Gộp video trong videos.json với danh sách có sẵn trong code (loại trùng theo ID video YouTube/Facebook)
+                        const keyOf = v => extractYoutubeId(v.youtubeUrl) || String(v.youtubeUrl).trim();
+                        const seen = new Set(githubYoutubeVideos.map(keyOf));
+                        const extra = list.filter(v => v && v.youtubeUrl && !seen.has(keyOf(v)));
+                        githubYoutubeVideos = githubYoutubeVideos.concat(extra);
                         if (generatedPlan) {
                             generateFullOutput();
                         }
