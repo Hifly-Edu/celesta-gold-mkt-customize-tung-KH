@@ -1749,66 +1749,77 @@
     const GITHUB_LEAD_MAGNET_FILES = [
         {
             file: 'NCHL - Checklist cho khách mua để ở.png',
+            altFiles: ['NCHL - Checklist cho khach mua de o.png', 'NCHL-Checklist-mua-de-o.png'],
             category: 'o_thuc',
             title: 'Checklist cho khách hàng mua để ở (Celesta Gold)',
             summary: 'Bộ tiêu chí kiểm tra không gian sống, mật độ thang máy 4 căn/sảnh, thiết kế 90% đơn/song lập và hệ 59 tiện ích 4 tầng dành cho gia đình mua ở thực.'
         },
         {
             file: 'NCHL - Checklist cho khách mua để thuê.png',
+            altFiles: ['NCHL - Checklist cho khach mua de thue.png', 'NCHL-Checklist-mua-de-thue.png'],
             category: 'dau_tu',
             title: 'Checklist cho khách hàng mua để thuê & đầu tư',
             summary: 'Bộ tiêu chí đánh giá khả năng khai thác cho thuê chuyên gia Khu Nam, vị trí cách Phú Mỹ Hưng 1,5 km và chuẩn vận hành Savills Vietnam.'
         },
         {
             file: 'NCHL 12 hạ tầng.png',
+            altFiles: ['NCHL 12 ha tang.png', 'NCHL-12-ha-tang.png'],
             category: 'dau_tu',
             title: 'Infographic 12 Đại công trình Hạ tầng Khu Nam (2026–2029)',
             summary: 'Bản đồ trực quan 12 công trình trọng điểm: mở rộng Nguyễn Hữu Thọ 60m, Metro số 4, Cầu Thủ Thiêm 4, Cầu Phú Mỹ 2, Cầu Cần Giờ...'
         },
         {
             file: 'Bảng thông số Gold.png',
+            altFiles: ['Bang thong so Gold.png', 'Bang-thong-so-Gold.png'],
             category: 'all',
             title: 'Bảng thông số kỹ thuật chuẩn dự án Celesta Gold',
             summary: 'Tổng hợp đầy đủ thông số quy mô 420 căn, 2 tháp 25 tầng, 8 layout 1PN–4PN, liên danh Keppel – Phú Long – Nomura và mốc bàn giao dự kiến T12/2027.'
         },
         {
             file: 'Celesta-Gold_Testimonial-Linh.pdf',
+            altFiles: [],
             category: 'all',
             title: 'Hồ sơ Câu chuyện & Góc nhìn Khách hàng thực tế (PDF)',
             summary: 'Tài liệu chia sẻ trải nghiệm thực tế và góc nhìn đánh giá khách quan giúp củng cố niềm tin trước khi ra quyết định.'
         },
         {
             file: 'Poster 1 - Góc nhìn đầu tư.png',
+            altFiles: ['Poster 1 - Goc nhin dau tu.png', 'Poster-1-Goc-nhin-dau-tu.png'],
             category: 'dau_tu',
             title: 'Poster 1 — Góc nhìn đầu tư trung hạn Nam Sài Gòn',
             summary: 'Poster trực quan phân tích biên độ an toàn và tư duy đặt cùng số vốn lên bàn cân.'
         },
         {
             file: 'Poster 2 - Thiết kế dự án.png',
+            altFiles: ['Poster 2 - Thiet ke du an.png', 'Poster-2-Thiet-ke-du-an.png'],
             category: 'o_thuc',
             title: 'Poster 2 — Thiết kế kiến trúc Boutique Luxury 420 căn',
             summary: 'Điểm nhấn kiến trúc Neo-Tropicalia, đại sảnh Grand Duplex cao 8m và chứng nhận xanh BCA Green Mark Gold.'
         },
         {
             file: 'Poster_Bai-1_Vi-vo-chot_v8.png',
+            altFiles: [],
             category: 'all',
             title: 'Poster Bài 1 — Điểm chạm quyết định đầu tư',
             summary: 'Hình ảnh truyền thông tóm tắt lợi thế cốt lõi giúp khách hàng dễ ghi nhớ và chia sẻ.'
         },
         {
             file: 'Poster_Bai-2_Cai-chu-thoang_v8.png',
+            altFiles: [],
             category: 'o_thuc',
             title: 'Poster Bài 2 — Thiết kế khe thoáng đối lưu gió tự nhiên',
             summary: 'Minh họa lợi ích của 90% căn hộ đơn lập & song lập giảm chung vách ồn và tối ưu thông gió.'
         },
         {
             file: 'Poster_Bai-3_Song-trong-resort_v8.png',
+            altFiles: [],
             category: 'o_thuc',
             title: 'Poster Bài 3 — Trải nghiệm sống chuẩn Resort mỗi ngày',
             summary: 'Khắc họa không gian nghỉ dưỡng với Hồ Ngọc Lam điện phân muối 50m và Cầu Cảnh Quan Hoàng Kim.'
         },
         {
             file: 'Poster_Bai-4_Ky-vong-va-thuc-te_v8.png',
+            altFiles: [],
             category: 'dau_tu',
             title: 'Poster Bài 4 — Kỳ vọng và Thực tế bài toán dòng tiền',
             summary: 'So sánh minh bạch giữa kỳ vọng thị trường và dữ liệu thực tế cho nhà đầu tư thận trọng.'
@@ -2360,22 +2371,13 @@
                 } else {
                     actionBtnHtml = `<button type="button" class="btn-action solid-gold" onclick="downloadLeadMagnetAsset(${lIdx})">⬇️ Tải về tài liệu mẫu</button>`;
                     const isPdf = /\.pdf$/i.test(lm.downloadFile || '');
-                    const encNFC = encodeURIComponent((lm.downloadFile || '').normalize('NFC'));
-                    const encNFD = encodeURIComponent((lm.downloadFile || '').normalize('NFD'));
-                    const candidates = [
-                        './' + encNFC,
-                        'leads-magnet/' + encNFC,
-                        'lead-magnet/' + encNFC,
-                        'lead-magnets/' + encNFC,
-                        './' + encNFD,
-                        'leads-magnet/' + encNFD,
-                        'lead-magnet/' + encNFD
-                    ];
+                    const candidates = buildLeadMagnetCandidateUrls(lm.downloadFile);
+                    const firstUrl = candidates[0] || '';
                     const candAttr = escapeHtml(JSON.stringify(candidates));
                     if (isPdf) {
                         thumbHtml = `<div class="lm-review-thumb" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:135px; color:#F3D9A4; padding:10px; text-align:center;"><div style="font-size:28px;">📄</div><div style="font-size:0.75rem; font-weight:700; margin-top:4px;">Tài liệu PDF</div><div style="font-size:0.68rem; opacity:0.85; word-break:break-all;">${escapeHtml(lm.downloadFile)}</div></div>`;
                     } else {
-                        thumbHtml = `<div class="lm-review-thumb"><img src="./${encNFC}" data-cands="${candAttr}" data-cidx="0" alt="${escapeHtml(lm.name)}" onload="this.style.opacity='1';" onerror="var c=JSON.parse(this.getAttribute('data-cands')||'[]');var i=parseInt(this.getAttribute('data-cidx')||'0',10)+1;if(i<c.length){this.setAttribute('data-cidx',String(i));this.src=c[i];}else{this.style.display='none';this.parentElement.innerHTML='<div style=\\'padding:14px;color:#F3D9A4;font-size:0.76rem;text-align:center;line-height:1.45;\\'>🖼️ <strong>${escapeHtml(lm.downloadFile).replace(/'/g,"")}</strong><br><span style=\\'opacity:0.8;\\'>Bấm Tải về để lấy tệp gốc</span></div>';}"></div>`;
+                        thumbHtml = `<div class="lm-review-thumb"><img src="${firstUrl}" data-cands="${candAttr}" data-cidx="0" alt="${escapeHtml(lm.name)}" onerror="var c=JSON.parse(this.getAttribute('data-cands')||'[]');var i=parseInt(this.getAttribute('data-cidx')||'0',10)+1;if(i<c.length){this.setAttribute('data-cidx',String(i));this.src=c[i];}else{this.style.display='none';this.parentElement.innerHTML='<div style=\\'padding:14px;color:#F3D9A4;font-size:0.76rem;text-align:center;line-height:1.45;\\'>🖼️ <strong>${escapeHtml(lm.downloadFile).replace(/'/g,"")}</strong><br><span style=\\'opacity:0.85;\\'>Chưa thấy tệp trên máy chủ</span></div>';}"></div>`;
                     }
                 }
 
@@ -2939,42 +2941,79 @@
         XLSX.writeFile(wb, `Lich_Trien_Khai_Celesta_Gold_${dateStamp}.xlsx`);
     }
 
+
+    function buildLeadMagnetCandidateUrls(fileName) {
+        if (!fileName) return [];
+        const item = GITHUB_LEAD_MAGNET_FILES.find(x => x.file === fileName);
+        const names = [fileName, ...(item && item.altFiles ? item.altFiles : [])];
+        const folders = ['', 'leads-magnet/', 'lead-magnet/', 'lead-magnets/', 'Images/', 'images/'];
+        const urls = [];
+        names.forEach(fn => {
+            const nfc = encodeURIComponent(fn.normalize('NFC'));
+            const nfd = encodeURIComponent(fn.normalize('NFD'));
+            folders.forEach(dir => {
+                urls.push(dir + nfc);
+                if (nfd !== nfc) urls.push(dir + nfd);
+            });
+        });
+        return Array.from(new Set(urls));
+    }
+
     function downloadLeadMagnetAsset(lIdx) {
         const lm = generatedPlan.leadMagnets[lIdx];
         if (!lm || !lm.downloadFile) return;
-        const encNFC = encodeURIComponent(lm.downloadFile.normalize('NFC'));
-        const encNFD = encodeURIComponent(lm.downloadFile.normalize('NFD'));
-        const candidates = [
-            './' + encNFC,
-            'leads-magnet/' + encNFC,
-            'lead-magnet/' + encNFC,
-            'lead-magnets/' + encNFC,
-            'Images/' + encNFC
-        ];
-        if (encNFD !== encNFC) {
-            candidates.splice(1, 0, './' + encNFD, 'leads-magnet/' + encNFD, 'lead-magnet/' + encNFD);
-        }
+        const candidates = buildLeadMagnetCandidateUrls(lm.downloadFile);
         let idx = 0;
-        function tryFetch() {
+
+        function triggerBlobDownload(url, saveName) {
+            fetch(url)
+                .then(r => r.ok ? r.blob() : Promise.reject(new Error('HTTP ' + r.status)))
+                .then(blob => {
+                    const bUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = bUrl;
+                    a.download = saveName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(bUrl), 5000);
+                })
+                .catch(() => {
+                    window.open(url, '_blank', 'noopener');
+                });
+        }
+
+        function tryNext() {
             if (idx >= candidates.length) {
-                const a = document.createElement('a');
-                a.href = './' + encNFC;
-                a.download = lm.downloadFile;
-                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                alert('Không tìm thấy tệp "' + lm.downloadFile + '" trên máy chủ Vercel.\n\nNguyên nhân thường gặp: Tên tệp có dấu tiếng Việt trên GitHub chưa được Vercel đồng bộ hoặc tệp nằm trong thư mục chưa được deploy.\n\nMẹo khắc phục nhanh: Đổi tên tệp trên GitHub sang không dấu (ví dụ: NCHL-Checklist-mua-de-thue.png) hoặc kiểm tra link trực tiếp trên Vercel!');
                 return;
             }
-            fetch(candidates[idx], { method: 'HEAD' }).then(res => {
-                if (res.ok) {
-                    const a = document.createElement('a');
-                    a.href = candidates[idx];
-                    a.download = lm.downloadFile;
-                    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-                } else {
-                    idx++; tryFetch();
-                }
-            }).catch(() => { idx++; tryFetch(); });
+            const testUrl = candidates[idx];
+            fetch(testUrl, { method: 'GET' })
+                .then(res => {
+                    const ctype = (res.headers.get('content-type') || '').toLowerCase();
+                    if (res.ok && !ctype.includes('text/html')) {
+                        return res.blob().then(blob => {
+                            const bUrl = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = bUrl;
+                            a.download = lm.downloadFile;
+                            document.body.appendChild(a);
+                            a.click();
+                            document.body.removeChild(a);
+                            setTimeout(() => URL.revokeObjectURL(bUrl), 5000);
+                        });
+                    } else {
+                        idx++;
+                        tryNext();
+                    }
+                })
+                .catch(() => {
+                    idx++;
+                    tryNext();
+                });
         }
-        tryFetch();
+        tryNext();
     }
 
     function switchAnyLeadMagnet(valStr) {
