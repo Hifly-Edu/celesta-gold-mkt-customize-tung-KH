@@ -860,7 +860,7 @@
                     <div class="field-group">
                         <label class="form-label" for="imageFolderSelect">Thư mục chứa 23 ảnh trên GitHub</label>
                         <select class="form-select" id="imageFolderSelect">
-                            <option value="" selected>Tự động dò (Thư mục gốc & images/)</option>
+                            <option value="" selected>Tự động dò (images/ trước, rồi thư mục gốc)</option>
                             <option value="images/">Ưu tiên thư mục con: images/</option>
                         </select>
                         <span class="form-hint">Hỗ trợ đầy đủ dấu tiếng Việt (NFC/NFD)</span>
@@ -1851,8 +1851,8 @@
     }
 
     function buildThumbnailGridHtml(cardIdx, selectedFile, preferredFolder) {
-        const prefix = preferredFolder || './';
-        const fallbackPrefix = preferredFolder ? './' : 'images/';
+        const prefix = preferredFolder || 'images/';
+        const fallbackPrefix = './';
         return IMAGE_GROUPS.flatMap(g => g.items).map(it => {
             const src1 = prefix + encodeURIComponent(it.file.normalize('NFC'));
             const src2 = fallbackPrefix + encodeURIComponent(it.file.normalize('NFC'));
@@ -1893,7 +1893,7 @@
         }
         const encNFC = encodeURIComponent(file.normalize('NFC'));
         const encNFD = encodeURIComponent(file.normalize('NFD'));
-        const folders = preferredFolder === 'images/' ? ['images/', './'] : ['./', 'images/'];
+        const folders = ['images/', './'];
         const candidates = [];
         folders.forEach(fd => {
             candidates.push(fd + encNFC);
