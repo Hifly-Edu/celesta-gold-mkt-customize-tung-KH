@@ -1815,7 +1815,7 @@
         },
         {
             file: 'Poster_Bai-1_Vi-vo-chot_v8.png',
-            path: 'images/Poster_Bai-1_Vi-vo-chot_v8.png',
+            path: 'Testimonials/Poster_Bai-1_Vi-vo-chot_v8.png',
             altFiles: [],
             category: 'all',
             title: 'Poster Bài 1 — Điểm chạm quyết định đầu tư',
@@ -1823,7 +1823,7 @@
         },
         {
             file: 'Poster_Bai-2_Cai-chu-thoang_v8.png',
-            path: 'images/Poster_Bai-2_Cai-chu-thoang_v8.png',
+            path: 'Testimonials/Poster_Bai-2_Cai-chu-thoang_v8.png',
             altFiles: [],
             category: 'o_thuc',
             title: 'Poster Bài 2 — Thiết kế khe thoáng đối lưu gió tự nhiên',
@@ -1831,7 +1831,7 @@
         },
         {
             file: 'Poster_Bai-3_Song-trong-resort_v8.png',
-            path: 'images/Poster_Bai-3_Song-trong-resort_v8.png',
+            path: 'Testimonials/Poster_Bai-3_Song-trong-resort_v8.png',
             altFiles: [],
             category: 'o_thuc',
             title: 'Poster Bài 3 — Trải nghiệm sống chuẩn Resort mỗi ngày',
@@ -1839,7 +1839,7 @@
         },
         {
             file: 'Poster_Bai-4_Ky-vong-va-thuc-te_v8.png',
-            path: 'images/Poster_Bai-4_Ky-vong-va-thuc-te_v8.png',
+            path: 'Testimonials/Poster_Bai-4_Ky-vong-va-thuc-te_v8.png',
             altFiles: [],
             category: 'dau_tu',
             title: 'Poster Bài 4 — Kỳ vọng và Thực tế bài toán dòng tiền',
@@ -2971,7 +2971,7 @@
         if (!fileName) return [];
         const item = GITHUB_LEAD_MAGNET_FILES.find(x => x.file === fileName);
         const names = [fileName, ...(item && item.altFiles ? item.altFiles : [])];
-        const folders = ['images/', '', 'lead-magnet/', 'lead-magnets/', 'leads-magnet/'];
+        const folders = ['images/', '', 'Testimonials/', 'lead-magnet/', 'lead-magnets/', 'leads-magnet/'];
         const urls = [];
         if (item && item.path) {
             // Đường dẫn không dấu trong thư mục lead-magnet/ (ưu tiên số 1)
