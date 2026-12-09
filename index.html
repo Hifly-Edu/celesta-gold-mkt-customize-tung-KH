@@ -1865,9 +1865,12 @@
                     if (list && list.length > 0) {
                         // Gộp video trong videos.json với danh sách có sẵn trong code (loại trùng theo ID video YouTube/Facebook)
                         const keyOf = v => extractYoutubeId(v.youtubeUrl) || String(v.youtubeUrl).trim();
+                        // Video trùng link: dùng bản trong videos.json (tiêu đề/tóm tắt cập nhật) thay cho bản có sẵn trong code
+                        const jsonItems = list.filter(v => v && v.youtubeUrl);
+                        const byKey = new Map(jsonItems.map(v => [keyOf(v), v]));
+                        const merged = githubYoutubeVideos.map(v => byKey.get(keyOf(v)) || v);
                         const seen = new Set(githubYoutubeVideos.map(keyOf));
-                        const extra = list.filter(v => v && v.youtubeUrl && !seen.has(keyOf(v)));
-                        githubYoutubeVideos = githubYoutubeVideos.concat(extra);
+                        githubYoutubeVideos = merged.concat(jsonItems.filter(v => !seen.has(keyOf(v))));
                         if (generatedPlan) {
                             generateFullOutput();
                         }

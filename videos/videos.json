@@ -1,5 +1,61 @@
 [
   {
+    "id": "yt_tap_1",
+    "platform": "YouTube",
+    "category": "all",
+    "title": "Tập 1 - Review Sale Gallery Celesta Avenue",
+    "youtubeUrl": "https://www.youtube.com/watch?v=TfXQ7oo2k8Q",
+    "summary": "Dẫn tham quan Sale Gallery: sảnh đón, quầy bar, phòng VIP, quầy cà phê, sa bàn trung tâm và khu trưng bày mô hình 3D căn hộ mẫu (layout, hệ tủ, hạng mục hoàn thiện). Không gian lấy cảm hứng kiến trúc Inca và thành phố vàng El Dorado, giới thiệu 59 tiện ích trên bốn tầng trải nghiệm và mời khách đến xem trực tiếp."
+  },
+  {
+    "id": "yt_tap_2",
+    "platform": "YouTube",
+    "category": "o_thuc",
+    "title": "Tập 2 - Review căn hộ mẫu 3PN",
+    "youtubeUrl": "https://www.youtube.com/watch?v=IvSuPnjTTdY",
+    "summary": "Tham quan căn hộ mẫu 3 phòng ngủ qua 10 điểm đáng giá: không gian rộng thoáng, phòng khách – bàn ăn – bếp liên thông, cửa kính panorama, bếp bàn giao sẵn thiết bị, phòng ngủ master hoàn thiện, phòng ngủ thứ ba linh hoạt làm phòng làm việc hoặc góc đọc sách, phòng tắm theo danh mục bàn giao."
+  },
+  {
+    "id": "fb_reel_1",
+    "platform": "Facebook Reel",
+    "category": "o_thuc",
+    "title": "Facebook Reel Celesta #1 — Nơi đong đầy những khoảnh khắc quý giá",
+    "youtubeUrl": "https://www.facebook.com/reel/1132837492940432",
+    "summary": "Tiện ích cho cả gia đình: khu vui chơi nước, dạy bơi và phòng vui chơi cho trẻ; gym, yoga, tư vấn wellness; đại sảnh thông tầng và sảnh đặc quyền; fine dining, BBQ, đài ngắm sao, rạp phim tầng không và các sự kiện cộng đồng."
+  },
+  {
+    "id": "fb_reel_2",
+    "platform": "Facebook Reel",
+    "category": "dau_tu",
+    "title": "Facebook Reel Celesta #2 — Vị trí hiếm có, tiềm năng lâu dài",
+    "youtubeUrl": "https://www.facebook.com/reel/1964929198226587",
+    "summary": "Điểm nhấn vị trí: gần tuyến Metro tương lai trên trục Nguyễn Hữu Thọ, kết nối trung tâm và hai sân bay, gần sân golf Nam Sài Gòn, Crescent Mall, SC VivoCity, giáo dục và y tế khu Nam. Dự án ven sông giới hạn 420 căn, do Keppel, Phú Long, Nomura Real Estate phát triển."
+  },
+  {
+    "id": "fb_reel_3",
+    "platform": "Facebook Reel",
+    "category": "o_thuc",
+    "title": "Facebook Reel Celesta #3 — Sống khỏe là vàng",
+    "youtubeUrl": "https://www.facebook.com/reel/1664841525339717",
+    "summary": "Lối sống khỏe tại Celesta Gold: hồ bơi điện phân muối 50 m, vườn nội khu, tiệc nướng ven sông; gym, yoga, pilates hoạt động 24/7 và phòng golf mô phỏng; rạp phim và đài ngắm sao trên tầng không."
+  },
+  {
+    "id": "fb_reel_4",
+    "platform": "Facebook Reel",
+    "category": "all",
+    "title": "Facebook Reel Celesta #4 — 5 giá trị biểu tượng kết tinh chất sống vàng",
+    "youtubeUrl": "https://www.facebook.com/reel/1664102458682124",
+    "summary": "Năm giá trị lấy cảm hứng từ huyền thoại El Dorado: dấu ấn kiến trúc, chỉn chu từng không gian, đặc quyền sống chuẩn mực (gym, yoga 24/7, tiện ích 4 tầng), riêng tư nhờ tách sảnh căn hộ và thương mại, tầm vóc của ba chủ đầu tư Keppel, Phú Long, Nomura."
+  },
+  {
+    "id": "fb_reel_5",
+    "platform": "Facebook Reel",
+    "category": "dau_tu",
+    "title": "Facebook Reel Celesta #5 — Tọa độ vàng, nơi vị thế vươn tầm",
+    "youtubeUrl": "https://www.facebook.com/reel/1652537376669175",
+    "summary": "Vị trí mặt tiền Nguyễn Hữu Thọ và các hạ tầng theo định hướng: mở rộng 6–8 làn xe, Metro số 4, hầm chui Nguyễn Văn Linh, cao tốc Bến Lức – Long Thành, cầu Thủ Thiêm 4, Phú Mỹ 2, Cần Giờ; kèm trường học, bệnh viện, thương mại trong vài phút di chuyển."
+  },
+  {
     "id": "yt_celesta_01",
     "platform": "YouTube",
     "category": "all",
