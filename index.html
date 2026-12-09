@@ -2339,7 +2339,7 @@
                         </div>
                     `;
                 }
-            } else if (lm.typeNum === 1) {
+                        } else if (lm.typeNum === 1) {
                 const isVideoItem = /^https?:\/\//i.test(lm.downloadFile || '');
                 if (isVideoItem) {
                     const ytId = extractYoutubeId(lm.downloadFile);
@@ -2355,24 +2355,34 @@
                         thumbHtml = `<div class="lm-review-thumb" style="width:240px;"><iframe width="240" height="135" src="https://www.youtube.com/embed/${ytId}" title="${escapeHtml(lm.name)}" frameborder="0" allowfullscreen style="display:block;"></iframe></div>`;
                     } else {
                         const fbEnc = encodeURIComponent('Cầu Cảnh Quan Hoàng Kim.jpg'.normalize('NFC'));
-                        thumbHtml = `<div class="lm-review-thumb" style="position:relative;"><img src="Images/${fbEnc}" alt="${escapeHtml(lm.name)}" onerror="this.style.display='none'"><div style="position:absolute; inset:0; background:rgba(18,37,64,0.62); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#F3D9A4; font-weight:700; font-size:0.78rem;">🎬 ${plat} Reel</div></div>`;
+                        thumbHtml = `<div class="lm-review-thumb" style="position:relative;"><img src="./${fbEnc}" alt="${escapeHtml(lm.name)}" onerror="this.style.display='none'"><div style="position:absolute; inset:0; background:rgba(18,37,64,0.62); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#F3D9A4; font-weight:700; font-size:0.78rem;">🎬 ${plat} Reel</div></div>`;
                     }
                 } else {
                     actionBtnHtml = `<button type="button" class="btn-action solid-gold" onclick="downloadLeadMagnetAsset(${lIdx})">⬇️ Tải về tài liệu mẫu</button>`;
                     const isPdf = /\.pdf$/i.test(lm.downloadFile || '');
-                    const lmEncNFC = encodeURIComponent((lm.downloadFile || '').normalize('NFC'));
-                    const lmEncNFD = encodeURIComponent((lm.downloadFile || '').normalize('NFD'));
+                    const encNFC = encodeURIComponent((lm.downloadFile || '').normalize('NFC'));
+                    const encNFD = encodeURIComponent((lm.downloadFile || '').normalize('NFD'));
+                    const candidates = [
+                        './' + encNFC,
+                        'leads-magnet/' + encNFC,
+                        'lead-magnet/' + encNFC,
+                        'lead-magnets/' + encNFC,
+                        './' + encNFD,
+                        'leads-magnet/' + encNFD,
+                        'lead-magnet/' + encNFD
+                    ];
+                    const candAttr = escapeHtml(JSON.stringify(candidates));
                     if (isPdf) {
                         thumbHtml = `<div class="lm-review-thumb" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:135px; color:#F3D9A4; padding:10px; text-align:center;"><div style="font-size:28px;">📄</div><div style="font-size:0.75rem; font-weight:700; margin-top:4px;">Tài liệu PDF</div><div style="font-size:0.68rem; opacity:0.85; word-break:break-all;">${escapeHtml(lm.downloadFile)}</div></div>`;
                     } else {
-                        thumbHtml = `<div class="lm-review-thumb"><img src="./${lmEncNFC}" alt="${escapeHtml(lm.name)}" onerror="if(!this.dataset.s){this.dataset.s=1;this.src='leads-magnet/' + '${lmEncNFC}';}else if(this.dataset.s==='1'){this.dataset.s=2;this.src='lead-magnet/' + '${lmEncNFD}';}else if(this.dataset.s==='2'){this.dataset.s=3;this.src='Images/${lmEncNFC}';}else{this.style.display='none';}"></div>`;
+                        thumbHtml = `<div class="lm-review-thumb"><img src="./${encNFC}" data-cands="${candAttr}" data-cidx="0" alt="${escapeHtml(lm.name)}" onload="this.style.opacity='1';" onerror="var c=JSON.parse(this.getAttribute('data-cands')||'[]');var i=parseInt(this.getAttribute('data-cidx')||'0',10)+1;if(i<c.length){this.setAttribute('data-cidx',String(i));this.src=c[i];}else{this.style.display='none';this.parentElement.innerHTML='<div style=\\'padding:14px;color:#F3D9A4;font-size:0.76rem;text-align:center;line-height:1.45;\\'>🖼️ <strong>${escapeHtml(lm.downloadFile).replace(/'/g,"")}</strong><br><span style=\\'opacity:0.8;\\'>Bấm Tải về để lấy tệp gốc</span></div>';}"></div>`;
                     }
                 }
 
                 const combinedOptions = [
                     ...GITHUB_LEAD_MAGNET_FILES.map((fItem, fi) => ({
                         val: 'file:' + fi,
-                        label: `[Tài liệu lead-magnet/] ${fItem.title} (${fItem.file})`
+                        label: `[Tài liệu] ${fItem.title} (${fItem.file})`
                     })),
                     ...githubYoutubeVideos.map((vItem, vi) => ({
                         val: 'vid:' + vi,
@@ -2382,14 +2392,15 @@
                 const currentSelVal = (lm.selKey || ('file:' + (lm.selectedFileIdx || 0)));
 
                 selectorHtml = `
-                    <div style="margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <div style="margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; position:relative; z-index:5;">
                         <span style="font-size:0.8rem; font-weight:700; color:var(--navy);">Chọn Nam châm hút leads đã tải trên GitHub:</span>
-                        <select class="mini-select" style="max-width:520px;" onchange="switchAnyLeadMagnet(this.value)">
+                        <select id="lm1_selector" class="mini-select" style="max-width:520px; pointer-events:auto; cursor:pointer;" onchange="switchAnyLeadMagnet(this.value)">
                             ${combinedOptions.map(op => `<option value="${escapeHtml(op.val)}" ${op.val === currentSelVal ? 'selected' : ''}>${escapeHtml(op.label)}</option>`).join('')}
                         </select>
                     </div>
                 `;
-            } else if (lm.typeNum === 2) {
+
+} else if (lm.typeNum === 2) {
                 actionBtnHtml = `<a href="${lm.appUrl}" target="_blank" rel="noopener" class="btn-action solid-navy">🚀 Mở Web App So sánh đầu tư ↗</a>`;
                 const lmEnc = lm.previewImg ? encodeURIComponent(lm.previewImg.normalize('NFC')) : '';
                 thumbHtml = lm.previewImg
@@ -2970,7 +2981,7 @@
         if (!generatedPlan || !valStr) return;
         const lm = generatedPlan.leadMagnets.find(m => m.id === 'LM1');
         if (!lm) return;
-        const { kh, loaiCanHo } = generatedPlan;
+        const { kh } = generatedPlan;
         const saleSign = currentUser ? `em ${currentUser.fullName.split(' ').pop()}` : 'em';
         lm.selKey = valStr;
 
@@ -2992,11 +3003,22 @@
             lm.name = fItem.title;
             lm.previewImg = fItem.file;
             lm.downloadFile = fItem.file;
-            lm.reviewText = `📦 TÀI LIỆU NAM CHÂM HÚT LEADS (THƯ MỤC lead-magnet):\n• Tên tài liệu: ${fItem.title}\n• Tệp gốc: ${fItem.file}\n• Nội dung chính: ${fItem.summary}`;
+            lm.reviewText = `📦 TÀI LIỆU NAM CHÂM HÚT LEADS:\n• Tên tài liệu: ${fItem.title}\n• Tệp gốc: ${fItem.file}\n• Nội dung chính: ${fItem.summary}`;
             lm.followUps[0].msg = `Chào ${kh} 👋 Không biết ${kh} đã kịp xem qua tài liệu "${fItem.title}" ${saleSign} gửi hôm qua chưa ạ?\n\n✨ ${fItem.summary} ${kh} thấy mục nào sát với tiêu chí của mình nhất ạ?`;
             generatedPlan.posts.forEach(p => { if (p.lmId === 'LM1') p.lmName = `Loại 1: ${fItem.title}`; });
         }
+        renderScheduleTable();
+        const { valuePropHtml, pillarsData, posts, leadMagnets, funnel } = generatedPlan;
+        document.getElementById('outFunnelTag').textContent = `${funnel.pN}% Nuôi dưỡng · ${funnel.pE}% Giáo dục · ${funnel.pC}% Chuyển đổi`;
+        // Re-render only Part 3 without scrolling away
+        const curScroll = window.scrollY;
+        const p3Open = document.getElementById('part3Body').classList.contains('open');
         renderAllOutputSections();
+        if (!p3Open) {
+            document.getElementById('part3Body').classList.remove('open');
+            document.getElementById('part3Chev').textContent = '▼ Mở xem';
+        }
+        window.scrollTo({ top: curScroll, behavior: 'instant' });
     }
 
     function switchFileLeadMagnet(fIdx) {
