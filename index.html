@@ -1183,7 +1183,7 @@
         <div class="section-card" id="part3LeadMagnetsCard">
             <div class="dropdown-bar">
                 <button type="button" class="toggle-btn" onclick="toggleSection('part3Body', 'part3Chev')">
-                    <span>Phần 3: Nam châm hút leads & chuỗi 3 tin nhắn follow up</span>
+                    <span>Phần 3: Nam châm hút leads của từng bài & chuỗi 3 tin nhắn follow up</span>
                     <span class="chevron-badge" id="part3Chev">▲ Thu gọn</span>
                 </button>
                 <span class="section-tag">3 Loại Nam châm & Chuỗi chăm sóc tự động</span>
@@ -2017,31 +2017,7 @@
         ) || GITHUB_LEAD_MAGNET_FILES[0];
         const matchedLmFileIdx = Math.max(0, GITHUB_LEAD_MAGNET_FILES.indexOf(matchedLmFile));
 
-        const leadMagnets = [
-            {
-                id: 'LM1',
-                typeNum: 1,
-                typeBadge: 'Loại 1 · Nam châm đã tạo sẵn (Thư mục lead-magnet)',
-                name: matchedLmFile.title,
-                selectedFileIdx: matchedLmFileIdx,
-                previewImg: matchedLmFile.file,
-                downloadFile: matchedLmFile.file,
-                reviewText: `📦 TÀI LIỆU NAM CHÂM HÚT LEADS (THƯ MỤC lead-magnet):\n• Tên tài liệu: ${matchedLmFile.title}\n• Tệp gốc: ${matchedLmFile.file}\n• Nội dung chính: ${matchedLmFile.summary}`,
-                followUps: [
-                    {
-                        step: 'Tin nhắn 1 · Sau 24 giờ (Hỏi thăm cảm nhận)',
-                        msg: `Chào ${kh} 👋 Không biết ${kh} đã kịp xem qua tài liệu "${matchedLmFile.title}" ${saleSign} gửi hôm qua chưa ạ?\n\n✨ ${matchedLmFile.summary} ${kh} thấy mục nào trong bảng này sát với tiêu chí của mình nhất ạ?`
-                    },
-                    {
-                        step: 'Tin nhắn 2 · Sau 3 ngày (Bổ sung góc nhìn thực tế)',
-                        msg: `Chào ${kh} ✨ Từ các thông số trong tài liệu hôm trước, điểm đáng giá nhất cho dòng ${loaiCanHo} tại Celesta Gold là mật độ chỉ 420 căn (90% đơn/song lập, 4 căn/cụm thang máy) và tiến độ bàn giao dự kiến T12/2027.\n\n🏡 Khi nào rảnh 2 phút, ${kh} xem thêm mặt bằng chi tiết ${saleSign} lọc sẵn nhé!`
-                    },
-                    {
-                        step: 'Tin nhắn 3 · Sau 7 ngày (Mời trải nghiệm Nhà mẫu)',
-                        msg: `Chào ${kh} ☕ Cuối tuần này Nhà mẫu Celesta Gold tại Celesta Avenue (304–306–308 Nguyễn Hữu Thọ) có khung giờ đón khách riêng khá yên tĩnh.\n\n👉 Nếu ${kh} rảnh 30 phút, ${saleSign} mời ${kh} ghé uống cà phê và xem trực tiếp sa bàn cùng căn hộ mẫu ${loaiCanHo} để cảm nhận thực tế nhé!`
-                    }
-                ]
-            },
+        const baseLms = [
             {
                 id: 'LM2',
                 typeNum: 2,
@@ -2124,7 +2100,7 @@
                 image: 'Điểm Hẹn Hoàng Hôn.png',
                 hookTitle: nhuCauChinh === 'Để ở' ? 'THỨ XA XỈ NHẤT KHI VỀ NHÀ LÀ SỰ YÊN TĨNH' : 'GIỮ TIỀN AN TOÀN HAY GIỮ SỨC MUA TÀI SẢN?',
                 hookSub: 'Góc nhìn thực tế dành cho gia đình & nhà đầu tư Nam Sài Gòn',
-                lmId: 'LM3',
+                lmPref: nhuCauChinh === 'Để ở' ? ['file:NCHL-Checklist-mua-de-o.png'] : ['file:NCHL-Checklist-mua-de-thue.png'],
                 focus: 'Phá băng & chạm nỗi đau thực tế (tuyệt đối không nhắc tên dự án)',
                 seedComment: 'Ở thực hay đầu tư trung hạn thì sự yên tĩnh, mật độ thấp và pháp lý minh bạch luôn là thước đo bền vững nhất.',
                 inboxReply: `Dạ cảm ơn ${kh} đã chia sẻ góc nhìn rất thực tế! ${saleSign} có tổng hợp 1 bản Checklist ngắn các tiêu chí lọc dự án an toàn, ${saleSign} gửi qua để ${kh} lưu tham khảo thêm nhé!`,
@@ -2144,10 +2120,10 @@
                 image: 'Đường chạy bộ ven sông.jpg',
                 hookTitle: 'NHÌN "PHẦN CHÌM" TRƯỚC KHI XEM NHÀ MẪU',
                 hookSub: 'Kinh nghiệm lọc dự án an toàn cho dòng vốn gia đình',
-                lmId: 'LM3',
+                lmPref: ['file:Poster_Bai-4_Ky-vong-va-thuc-te_v8.png'],
                 focus: 'Đồng cảm nỗi lo pháp lý & tiến độ bàn giao (không nhắc tên dự án)',
                 seedComment: 'Bây giờ mua căn hộ hình thành trong tương lai cứ phải thấy đủ nghiệm thu móng và bảo lãnh ngân hàng mới yên tâm.',
-                inboxReply: `Dạ ${saleSign} hoàn toàn đồng ý với ${kh}. ${saleSign} gửi ${kh} ngay danh sách 5 giấy tờ pháp lý cần kiểm tra tận mắt để ${kh} dùng làm bộ lọc chung nhé!`,
+                inboxReply: `Dạ ${saleSign} hoàn toàn đồng ý với ${kh}. ${saleSign} gửi ${kh} câu chuyện thực tế của một chủ nhà về kỳ vọng và thực tế khi nhận nhà để ${kh} tham khảo nhé!`,
                 visualInfo: 'Ảnh không gian sống xanh ven sông · Không gắn tên dự án.'
             }
         ];
@@ -2168,7 +2144,7 @@
                 image: 'Ảnh Phối Cảnh Toàn Dự Án.jpg',
                 hookTitle: 'CHECKLIST 5 GIẤY TỜ PHÁP LÝ BẮT BUỘC KIỂM TRA',
                 hookSub: 'Thước đo chuyên gia giúp bảo vệ an toàn dòng vốn BĐS',
-                lmId: 'LM3',
+                lmPref: ['text:LM3'],
                 focus: 'Đưa thước đo pháp lý chuẩn chuyên gia (Nên / Không nên)',
                 seedComment: 'Cứ bám đúng 5 giấy tờ có dấu đỏ này là loại được 90% rủi ro khi chọn căn hộ.',
                 inboxReply: `Dạ ${saleSign} gửi ${kh} bản Checklist 5 điểm pháp lý ngay đây ạ. Tiện thể ở trục Nguyễn Hữu Thọ hiện có dự án liên danh 3 quốc gia đáp ứng trọn vẹn cả 5 bước này, lúc nào tiện ${saleSign} gửi ${kh} đối chiếu thử nhé!`,
@@ -2199,7 +2175,7 @@
                 image: nhuCauChinh === 'Để ở' ? 'Hồ Ngọc Lam - Hồ Bơi Điện Phân Muối.jpg' : 'Hồ Ngọc Lam - Hồ Bơi Điện Phân (view buổi tối).jpg',
                 hookTitle: nhuCauChinh === 'Để ở' ? '4 THÔNG SỐ NHẬN DIỆN CĂN HỘ CAO CẤP THẬT' : 'NÊN & KHÔNG NÊN KHI SO SÁNH CÁC KÊNH VỐN',
                 hookSub: nhuCauChinh === 'Để ở' ? 'Mật độ thang máy · Thiết kế đơn/song lập · Chuẩn xanh · Vận hành' : 'Nguyên tắc cùng số vốn & Điểm hòa vốn minh bạch',
-                lmId: nhuCauChinh === 'Để ở' ? 'LM1' : 'LM2',
+                lmPref: nhuCauChinh === 'Để ở' ? ['file:bang-thong-so-gold.png','file:Poster_Bai-2_Cai-chu-thoang_v8.png','vid:yt_celesta_03'] : ['file:poster-1-goc-nhin-dau-tu.png','web:LM2'],
                 focus: nhuCauChinh === 'Để ở' ? 'Thước đo kiến trúc & tiện ích Well-being' : 'Thước đo Điểm hòa vốn & Kịch bản Bất lợi',
                 seedComment: nhuCauChinh === 'Để ở' ? 'Mật độ 4 căn/thang máy và thiết kế đơn/song lập là 2 thứ ở thực mới thấy đáng tiền.' : 'Tính công bằng phần tiền nhàn rỗi và nhìn thẳng kịch bản bất lợi là cách tính sòng phẳng nhất.',
                 inboxReply: nhuCauChinh === 'Để ở'
@@ -2221,7 +2197,7 @@
                 image: 'Ảnh Phối cảnh _ View Top Down.jpg',
                 hookTitle: '4 TRỤC HẠ TẦNG ĐỊNH HÌNH NAM SÀI GÒN',
                 hookSub: 'Nguyễn Hữu Thọ 60m · Metro số 4 · Cầu Thủ Thiêm 4 · Cầu Phú Mỹ 2',
-                lmId: 'LM1',
+                lmPref: ['file:NCHL-12-ha-tang.png','vid:fb_reel_2','vid:fb_reel_5'],
                 focus: 'Phân tích 12 đại công trình hạ tầng Khu Nam & dư địa kết nối',
                 seedComment: 'Hạ tầng luôn đi trước mặt bằng giá một nhịp, giai đoạn 2027–2029 Khu Nam có rất nhiều điểm nhấn.',
                 inboxReply: `Dạ ${saleSign} gửi ${kh} bản đồ tổng hợp hạ tầng Khu Nam kèm phối cảnh dự án để ${kh} dễ hình dung vị trí kết nối nhé!`,
@@ -2245,10 +2221,10 @@
                 image: aptInfo.imgs[0],
                 hookTitle: `CELESTA GOLD · GIẢI PHÁP CĂN ${loaiCanHo} CHUẨN MỰC`,
                 hookSub: 'Keppel – Phú Long – Nomura · 420 căn giới hạn · Dự kiến giao T12/2027',
-                lmId: 'LM2',
+                lmPref: nhuCauChinh === 'Để ở' ? ['vid:yt_tap_2','file:Poster_Bai-3_Song-trong-resort_v8.png','vid:fb_reel_3'] : ['web:LM2'],
                 focus: 'Đưa Celesta Gold giải quyết đúng nhu cầu & quan ngại của khách',
                 seedComment: 'Dự án 420 căn có VietinBank bảo lãnh, 90% đơn/song lập và dự kiến giao cuối 2027 rất đáng cân nhắc.',
-                inboxReply: `Dạ ${saleSign} nhận được rồi ạ! Để ${saleSign} chạy riêng bản Báo cáo So sánh 1 trang cho dòng ${loaiCanHo} và gửi qua cho ${kh} xem ngay trong 5 phút nhé.`,
+                inboxReply: nhuCauChinh === 'Để ở' ? `Dạ ${saleSign} nhận được rồi ạ! ${saleSign} gửi ${kh} ngay phần xem thực tế dòng ${loaiCanHo} để ${kh} xem trước, sau đó mình hẹn giờ ghé nhà mẫu nhé.` : `Dạ ${saleSign} nhận được rồi ạ! Để ${saleSign} chạy riêng bản Báo cáo So sánh 1 trang cho dòng ${loaiCanHo} và gửi qua cho ${kh} xem ngay trong 5 phút nhé.`,
                 visualInfo: `Ảnh nội thất thực tế dòng ${loaiCanHo} · Đóng dấu thông tin chuyên viên.`
             },
             {
@@ -2264,7 +2240,7 @@
                 image: 'Cầu Cảnh Quan Hoàng Kim.jpg',
                 hookTitle: 'TRẢI NGHIỆM THỰC TẾ NHÀ MẪU CELESTA AVENUE',
                 hookSub: '304–306–308 Nguyễn Hữu Thọ · Xem layout, sa bàn & hồ sơ pháp lý',
-                lmId: 'LM1',
+                lmPref: ['vid:yt_tap_1','vid:fb_reel_4','vid:yt_celesta_05'],
                 focus: 'Chốt bước hành động nhỏ: tham quan Nhà mẫu Celesta Avenue',
                 seedComment: 'Đi xem thực tế sa bàn và căn hộ mẫu sẽ cảm nhận rõ nhất độ thoáng của thiết kế 4 căn/thang máy.',
                 inboxReply: `Tuyệt vời quá ạ! ${saleSign} đã đăng ký khung giờ riêng cho ${kh} tại Celesta Avenue (304–306–308 Nguyễn Hữu Thọ). Trước giờ hẹn 2 tiếng ${saleSign} gửi vị trí Google Maps và chỗ đậu xe thuận tiện nhất cho ${kh} nhé!`,
@@ -2301,9 +2277,88 @@
                 if (alt) p.image = alt;
             }
             usedImgs.add(p.image);
-            const lmObj = leadMagnets.find(m => m.id === p.lmId) || leadMagnets[0];
-            p.lmName = `${lmObj.typeBadge.split('·')[0].trim()}: ${lmObj.name}`;
         });
+
+        // ---- Gán nam châm hút leads: mỗi bài một nam châm riêng, không trùng nhau ----
+        const baseByKey = { 'web:LM2': baseLms.find(m => m.id === 'LM2'), 'text:LM3': baseLms.find(m => m.id === 'LM3') };
+        const lmCache = {};
+        const baseName = pth => (pth || '').split('/').pop();
+        const makeFollowUps = (kind, title, summary) => [
+            {
+                step: 'Tin nhắn 1 · Sau 24 giờ (Hỏi thăm cảm nhận)',
+                msg: kind === 'video'
+                    ? `Chào ${kh} 🎬 Không biết ${kh} đã kịp xem đoạn video "${title}" ${saleSign} gửi hôm qua chưa ạ?\n\n✨ ${summary} ${kh} thấy chi tiết nào sát với nhu cầu của mình nhất ạ?`
+                    : `Chào ${kh} 👋 Không biết ${kh} đã kịp xem "${title}" ${saleSign} gửi hôm qua chưa ạ?\n\n✨ ${summary} ${kh} thấy mục nào sát với tiêu chí của mình nhất ạ?`
+            },
+            {
+                step: 'Tin nhắn 2 · Sau 3 ngày (Bổ sung góc nhìn thực tế)',
+                msg: `Chào ${kh} ✨ Từ nội dung hôm trước, ${saleSign} có thể đối chiếu thêm với nhu cầu ${nhuCauChinh.toLowerCase()} dòng ${loaiCanHo} của ${kh}. Các mốc tiến độ, hạ tầng đều theo quy hoạch/dự kiến, ${saleSign} sẽ gửi nguồn để ${kh} kiểm chứng.\n\n🏡 ${kh} tiện nhắn giúp ${saleSign} 1 băn khoăn lớn nhất lúc này để ${saleSign} trả lời cụ thể ạ?`
+            },
+            {
+                step: 'Tin nhắn 3 · Sau 7 ngày (Mời trải nghiệm Nhà mẫu)',
+                msg: `Chào ${kh} ☕ Cuối tuần này Nhà mẫu Celesta Gold tại Celesta Avenue (304–306–308 Nguyễn Hữu Thọ) có khung giờ đón khách riêng khá yên tĩnh.\n\n👉 Nếu ${kh} rảnh 30 phút, ${saleSign} mời ${kh} ghé xem trực tiếp sa bàn và căn hộ mẫu. ${kh} tiện sáng thứ Bảy hay chiều Chủ nhật ạ?`
+            }
+        ];
+        const resolveLm = key => {
+            if (lmCache[key]) return lmCache[key];
+            let lm = null;
+            if (baseByKey[key]) {
+                lm = Object.assign({}, baseByKey[key]);
+                lm.typeBadge = key === 'web:LM2' ? 'Web App So sánh đầu tư' : 'Cẩm nang Text chuyên sâu';
+            } else if (key.startsWith('file:')) {
+                const nm = key.slice(5);
+                const fItem = GITHUB_LEAD_MAGNET_FILES.find(x => baseName(x.path) === nm || x.file === nm);
+                if (!fItem) return null;
+                lm = {
+                    typeNum: 1, typeBadge: /\.pdf$/i.test(fItem.path || '') ? 'Tài liệu PDF' : 'Hình ảnh / Tài liệu có sẵn',
+                    name: fItem.title, previewImg: fItem.file, downloadFile: fItem.file,
+                    reviewText: `📦 TÀI LIỆU NAM CHÂM HÚT LEADS:\n• Tên tài liệu: ${fItem.title}\n• Tệp gốc: ${fItem.file}\n• Nội dung chính: ${fItem.summary}`,
+                    summary: fItem.summary, category: fItem.category,
+                    followUps: makeFollowUps('file', fItem.title, fItem.summary)
+                };
+            } else if (key.startsWith('vid:')) {
+                const vItem = githubYoutubeVideos.find(x => x.id === key.slice(4));
+                if (!vItem) return null;
+                const isFb = /facebook\.com/i.test(vItem.youtubeUrl || '');
+                lm = {
+                    typeNum: 1, typeBadge: isFb ? 'Video Facebook Reel' : 'Video YouTube',
+                    name: vItem.title, previewImg: null, downloadFile: vItem.youtubeUrl,
+                    reviewText: `🎬 NAM CHÂM VIDEO (${vItem.platform || 'Video'}) GỬI KHÁCH HÀNG:\n• Tên video: ${vItem.title}\n• Nội dung tóm tắt: ${vItem.summary || ''}\n• Link xem trực tiếp: ${vItem.youtubeUrl}`,
+                    summary: vItem.summary || '', category: vItem.category,
+                    followUps: makeFollowUps('video', vItem.title, vItem.summary || 'Xem video trực quan sẽ thấy rõ không gian và lợi thế thực tế của dự án.')
+                };
+            }
+            if (!lm) return null;
+            lm.key = key;
+            lm.id = 'LM_' + Object.keys(lmCache).length + '_' + key.replace(/[^A-Za-z0-9]/g, '').slice(-12);
+            lmCache[key] = lm;
+            return lm;
+        };
+        const catOk = c => !c || c === 'all' || (nhuCauChinh === 'Để ở' ? c === 'o_thuc' : c === 'dau_tu');
+        const fullCatalogue = [
+            ...GITHUB_LEAD_MAGNET_FILES.filter(x => catOk(x.category)).map(x => 'file:' + baseName(x.path)),
+            ...githubYoutubeVideos.filter(x => x.id && catOk(x.category)).map(x => 'vid:' + x.id),
+            'web:LM2', 'text:LM3'
+        ];
+        const usedLm = new Set();
+        posts.forEach(p => {
+            let key = (p.lmPref || []).find(k => !usedLm.has(k) && resolveLm(k));
+            if (!key) key = fullCatalogue.find(k => !usedLm.has(k) && resolveLm(k));
+            if (!key) key = (p.lmPref || []).find(k => resolveLm(k)) || 'text:LM3';
+            usedLm.add(key);
+            const lm = resolveLm(key);
+            p.lmId = lm.id;
+            p.lmName = `${lm.typeBadge}: ${lm.name}`;
+            // CTA cuối bài: gắn link video / web app đúng với nam châm của bài (không dùng cho tầng Nuôi dưỡng)
+            if (p.stage !== 'Nurture') {
+                if (lm.typeNum === 1 && /^https?:\/\//i.test(lm.downloadFile || '')) {
+                    p.formattedContent += `\n\n🎬 Xem ngay video: ${lm.downloadFile}`;
+                } else if (lm.typeNum === 2) {
+                    p.formattedContent += `\n\n📊 Thử bảng so sánh dòng tiền: ${lm.appUrl}`;
+                }
+            }
+        });
+        const leadMagnets = Object.values(lmCache).filter(l => posts.some(p => p.lmId === l.id));
 
         generatedPlan = {
             valuePropHtml,
@@ -2368,17 +2423,7 @@
                     const fallbackEnc = encodeURIComponent('Cầu Cảnh Quan Hoàng Kim.jpg'.normalize('NFC'));
                     thumbHtml = `<div class="lm-review-thumb" style="position:relative;"><img src="images/${fallbackEnc}" alt="${escapeHtml(lm.name)}" onerror="this.style.display='none'"><div style="position:absolute; inset:0; background:rgba(18,37,64,0.62); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#F3D9A4; font-weight:700; font-size:0.78rem; text-align:center; padding:8px;"><span style="font-size:24px; margin-bottom:4px;">🎬</span><span>${platformLabel} Reel</span></div></div>`;
                 }
-                if (githubYoutubeVideos.length > 1) {
-                    selectorHtml = `
-                        <div style="margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                            <span style="font-size:0.8rem; font-weight:700; color:var(--navy);">Chọn Video YouTube / Facebook Reel (${githubYoutubeVideos.length} video):</span>
-                            <select class="mini-select" style="max-width:480px;" onchange="switchYoutubeLeadMagnet(this.value)">
-                                ${githubYoutubeVideos.map((v, vi) => `<option value="${vi}" ${vi === lm.selectedVideoIdx ? 'selected' : ''}>[${escapeHtml(v.platform || 'Video')}] ${escapeHtml(v.title)}</option>`).join('')}
-                            </select>
-                        </div>
-                    `;
-                }
-                        } else if (lm.typeNum === 1) {
+                                    } else if (lm.typeNum === 1) {
                 const isVideoItem = /^https?:\/\//i.test(lm.downloadFile || '');
                 if (isVideoItem) {
                     const ytId = extractYoutubeId(lm.downloadFile);
@@ -2409,28 +2454,7 @@
                     }
                 }
 
-                const combinedOptions = [
-                    ...GITHUB_LEAD_MAGNET_FILES.map((fItem, fi) => ({
-                        val: 'file:' + fi,
-                        label: `[Tài liệu] ${fItem.title} (${fItem.file})`
-                    })),
-                    ...githubYoutubeVideos.map((vItem, vi) => ({
-                        val: 'vid:' + vi,
-                        label: `[${vItem.platform || 'Video'}] ${vItem.title}`
-                    }))
-                ];
-                const currentSelVal = (lm.selKey || ('file:' + (lm.selectedFileIdx || 0)));
-
-                selectorHtml = `
-                    <div style="margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; position:relative; z-index:5;">
-                        <span style="font-size:0.8rem; font-weight:700; color:var(--navy);">Chọn Nam châm hút leads đã tải trên GitHub:</span>
-                        <select id="lm1_selector" class="mini-select" style="max-width:520px; pointer-events:auto; cursor:pointer;" onchange="switchAnyLeadMagnet(this.value)">
-                            ${combinedOptions.map(op => `<option value="${escapeHtml(op.val)}" ${op.val === currentSelVal ? 'selected' : ''}>${escapeHtml(op.label)}</option>`).join('')}
-                        </select>
-                    </div>
-                `;
-
-} else if (lm.typeNum === 2) {
+            } else if (lm.typeNum === 2) {
                 actionBtnHtml = `<a href="${lm.appUrl}" target="_blank" rel="noopener" class="btn-action solid-navy">🚀 Mở Web App So sánh đầu tư ↗</a>`;
                 const lmEnc = lm.previewImg ? encodeURIComponent(lm.previewImg.normalize('NFC')) : '';
                 thumbHtml = lm.previewImg
@@ -2546,6 +2570,42 @@
         }).join('');
     }
 
+    function buildPostAttachmentHtml(p) {
+        const lms = generatedPlan.leadMagnets;
+        const lIdx = lms.findIndex(m => m.id === p.lmId);
+        const lm = lms[lIdx];
+        if (!lm) return '';
+        let thumb = '', btns = '';
+        const url = lm.downloadFile || '';
+        if (lm.typeNum === 1 && /^https?:\/\//i.test(url)) {
+            const ytId = extractYoutubeId(url);
+            const plat = /facebook\.com/i.test(url) ? 'Facebook' : 'YouTube';
+            if (ytId) thumb = `<iframe width="240" height="135" src="https://www.youtube.com/embed/${ytId}" title="${escapeHtml(lm.name)}" frameborder="0" allowfullscreen style="display:block; border-radius:8px;"></iframe>`;
+            else thumb = `<div style="width:240px; height:135px; border-radius:8px; background:#122540; color:#F3D9A4; display:flex; align-items:center; justify-content:center; font-weight:700;">▶ Facebook Reel</div>`;
+            btns = `<button type="button" class="btn-mini gold-fill" onclick="copyYoutubeLink('${escapeHtml(url).replace(/'/g, "\\'")}', this)">📋 Copy link ${plat}</button> <a class="btn-mini" style="text-decoration:none;" href="${escapeHtml(url)}" target="_blank" rel="noopener">▶️ Mở xem ↗</a>`;
+        } else if (lm.typeNum === 1) {
+            const cands = buildLeadMagnetCandidateUrls(url);
+            if (/\.pdf$/i.test(url)) thumb = `<div style="width:240px; height:135px; border-radius:8px; background:#122540; color:#F3D9A4; display:flex; align-items:center; justify-content:center; font-size:2rem;">📄</div>`;
+            else thumb = `<img src="${cands[0] || ''}" data-cands="${escapeHtml(JSON.stringify(cands))}" data-cidx="0" alt="${escapeHtml(lm.name)}" style="max-width:240px; max-height:160px; border-radius:8px; border:1px solid #E2D6BC;" onerror="var c=JSON.parse(this.getAttribute('data-cands')||'[]');var i=parseInt(this.getAttribute('data-cidx')||'0',10)+1;if(i<c.length){this.setAttribute('data-cidx',i);this.src=c[i];}else{this.style.display='none';}">`;
+            btns = `<button type="button" class="btn-mini gold-fill" onclick="downloadLeadMagnetAsset(${lIdx})">⬇️ Tải tài liệu gửi khách</button>`;
+        } else if (lm.typeNum === 2) {
+            btns = `<a class="btn-mini gold-fill" style="text-decoration:none;" href="${escapeHtml(lm.appUrl)}" target="_blank" rel="noopener">🚀 Mở Web App ↗</a>`;
+        } else {
+            btns = `<button type="button" class="btn-mini gold-fill" onclick="downloadLeadMagnetTextDoc(${lIdx})">⬇️ Tải cẩm nang (.doc)</button>`;
+        }
+        return `
+            <div class="no-print" style="margin-top:12px; padding:12px; border:1px solid #E2D6BC; border-radius:10px; background:#FBF5E8; display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start;">
+                ${thumb ? `<div>${thumb}</div>` : ''}
+                <div style="flex:1; min-width:220px;">
+                    <div style="font-size:0.78rem; font-weight:700; color:#8E6336;">📎 Nam châm đính kèm bài này · ${escapeHtml(lm.typeBadge)}</div>
+                    <div style="font-weight:700; color:var(--navy); margin:4px 0;">${escapeHtml(lm.name)}</div>
+                    <div style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">${escapeHtml(lm.summary || '')}</div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">${btns}</div>
+                    <div style="font-size:0.76rem; color:var(--muted); margin-top:8px;">Gửi nam châm này khi khách phản hồi lời kêu gọi cuối bài; chuỗi 3 tin nhắn follow-up nằm ở Phần 3.</div>
+                </div>
+            </div>`;
+    }
+
     function renderSinglePostEditor(idx) {
         const p = generatedPlan.posts[idx];
         const total = generatedPlan.posts.length;
@@ -2593,6 +2653,8 @@
                     </div>
                 </div>
             </div>
+
+            ${buildPostAttachmentHtml(p)}
 
             <!-- 5 Nút lệnh dưới bài theo đúng yêu cầu -->
             <div class="post-action-bar no-print">
@@ -3048,72 +3110,6 @@
         tryNext();
     }
 
-    function switchAnyLeadMagnet(valStr) {
-        if (!generatedPlan || !valStr) return;
-        const lm = generatedPlan.leadMagnets.find(m => m.id === 'LM1');
-        if (!lm) return;
-        const { kh } = generatedPlan;
-        const saleSign = currentUser ? `em ${currentUser.fullName.split(' ').pop()}` : 'em';
-        lm.selKey = valStr;
-
-        if (valStr.startsWith('vid:')) {
-            const vi = parseInt(valStr.slice(4), 10);
-            const vItem = githubYoutubeVideos[vi];
-            if (!vItem) return;
-            lm.name = vItem.title;
-            lm.previewImg = null;
-            lm.downloadFile = vItem.youtubeUrl;
-            lm.reviewText = `🎬 NAM CHÂM VIDEO (${vItem.platform || 'Video'}) GỬI KHÁCH HÀNG:\n• Tên video: ${vItem.title}\n• Nội dung tóm tắt: ${vItem.summary || ''}\n• Link xem trực tiếp: ${vItem.youtubeUrl}`;
-            lm.followUps[0].msg = `Chào ${kh} 🎬 Không biết ${kh} đã kịp xem qua đoạn video "${vItem.title}" ${saleSign} gửi hôm qua chưa ạ?\n\n✨ Xem video trực quan sẽ thấy rõ không gian và lợi thế thực tế của dự án. ${kh} ấn tượng nhất với điểm nào trong clip ạ?\n👉 Link xem lại: ${vItem.youtubeUrl}`;
-            generatedPlan.posts.forEach(p => { if (p.lmId === 'LM1') p.lmName = `Loại 1: ${vItem.title}`; });
-        } else {
-            const fi = parseInt(valStr.slice(5), 10);
-            const fItem = GITHUB_LEAD_MAGNET_FILES[fi];
-            if (!fItem) return;
-            lm.selectedFileIdx = fi;
-            lm.name = fItem.title;
-            lm.previewImg = fItem.file;
-            lm.downloadFile = fItem.file;
-            lm.reviewText = `📦 TÀI LIỆU NAM CHÂM HÚT LEADS:\n• Tên tài liệu: ${fItem.title}\n• Tệp gốc: ${fItem.file}\n• Nội dung chính: ${fItem.summary}`;
-            lm.followUps[0].msg = `Chào ${kh} 👋 Không biết ${kh} đã kịp xem qua tài liệu "${fItem.title}" ${saleSign} gửi hôm qua chưa ạ?\n\n✨ ${fItem.summary} ${kh} thấy mục nào sát với tiêu chí của mình nhất ạ?`;
-            generatedPlan.posts.forEach(p => { if (p.lmId === 'LM1') p.lmName = `Loại 1: ${fItem.title}`; });
-        }
-        renderScheduleTable();
-        const { valuePropHtml, pillarsData, posts, leadMagnets, funnel } = generatedPlan;
-        document.getElementById('outFunnelTag').textContent = `${funnel.pN}% Nuôi dưỡng · ${funnel.pE}% Giáo dục · ${funnel.pC}% Chuyển đổi`;
-        // Re-render only Part 3 without scrolling away
-        const curScroll = window.scrollY;
-        const p3Open = document.getElementById('part3Body').classList.contains('open');
-        renderAllOutputSections();
-        if (!p3Open) {
-            document.getElementById('part3Body').classList.remove('open');
-            document.getElementById('part3Chev').textContent = '▼ Mở xem';
-        }
-        window.scrollTo({ top: curScroll, behavior: 'instant' });
-    }
-
-    function switchFileLeadMagnet(fIdx) {
-        const fItem = GITHUB_LEAD_MAGNET_FILES[parseInt(fIdx, 10)];
-        if (!fItem || !generatedPlan) return;
-        const lm = generatedPlan.leadMagnets.find(m => m.id === 'LM1');
-        if (!lm) return;
-        const { kh, loaiCanHo } = generatedPlan;
-        const saleSign = currentUser ? `em ${currentUser.fullName.split(' ').pop()}` : 'em';
-        lm.selectedFileIdx = parseInt(fIdx, 10);
-        lm.name = fItem.title;
-        lm.previewImg = fItem.file;
-        lm.downloadFile = fItem.file;
-        lm.reviewText = `📦 TÀI LIỆU NAM CHÂM HÚT LEADS (THƯ MỤC lead-magnet):\n• Tên tài liệu: ${fItem.title}\n• Tệp gốc: ${fItem.file}\n• Nội dung chính: ${fItem.summary}`;
-        lm.followUps[0].msg = `Chào ${kh} 👋 Không biết ${kh} đã kịp xem qua tài liệu "${fItem.title}" ${saleSign} gửi hôm qua chưa ạ?\n\n✨ ${fItem.summary} ${kh} thấy mục nào sát với tiêu chí của mình nhất ạ?`;
-        generatedPlan.posts.forEach(p => {
-            if (p.lmId === 'LM1') {
-                p.lmName = `Loại 1: ${fItem.title}`;
-            }
-        });
-        renderAllOutputSections();
-    }
-
-
     function copyYoutubeLink(url, btn) {
         navigator.clipboard.writeText(url).then(() => {
             const old = btn.textContent;
@@ -3126,26 +3122,6 @@
                 btn.style.borderColor = '';
             }, 1800);
         });
-    }
-
-    function switchYoutubeLeadMagnet(vIdx) {
-        const v = githubYoutubeVideos[parseInt(vIdx, 10)];
-        if (!v || !generatedPlan) return;
-        const lm = generatedPlan.leadMagnets.find(m => m.id === 'LM_VIDEO');
-        if (!lm) return;
-        const { kh } = generatedPlan;
-        const saleSign = currentUser ? `em ${currentUser.fullName.split(' ').pop()}` : 'em';
-        lm.selectedVideoIdx = parseInt(vIdx, 10);
-        lm.name = v.title;
-        lm.youtubeUrl = v.youtubeUrl;
-        lm.reviewText = `🎬 NAM CHÂM VIDEO (${v.platform || 'Video'}) GỬI KHÁCH HÀNG:\n• Tên video: ${v.title}\n• Nội dung tóm tắt: ${v.summary || ''}\n• Link xem trực tiếp: ${v.youtubeUrl}`;
-        lm.followUps[0].msg = `Chào ${kh} 🎬 Không biết ${kh} đã kịp xem qua đoạn video "${v.title}" ${saleSign} gửi hôm qua chưa ạ?\n\n✨ Xem video trực quan sẽ thấy rõ không gian và lợi thế thực tế của dự án. ${kh} ấn tượng nhất với điểm nào trong clip ạ?\n👉 Link xem lại: ${v.youtubeUrl}`;
-        generatedPlan.posts.forEach(p => {
-            if (p.lmId === 'LM_VIDEO') {
-                p.lmName = `Loại 1: ${v.title}`;
-            }
-        });
-        renderAllOutputSections();
     }
 
     function downloadLeadMagnetTextDoc(lIdx) {
