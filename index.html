@@ -1356,6 +1356,16 @@
     let generatedPlan = null;
     let activePostIndex = 0;
 
+    // Biến mọi đường link http(s) trong văn bản đã escape thành hyperlink bấm mở tab mới
+    function linkifyHtml(escapedHtml) {
+        return String(escapedHtml).replace(/(https?:\/\/[^\s<>"']+)/g, function (m) {
+            var tail = '';
+            var t = m.match(/[.,;:!?)\]]+$/);
+            if (t) { tail = t[0]; m = m.slice(0, -tail.length); }
+            return '<a href="' + m + '" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8; font-weight:700; text-decoration:underline; word-break:break-all;">' + m + '</a>' + tail;
+        });
+    }
+
     function escapeHtml(str) {
         return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
@@ -2436,7 +2446,7 @@
                         ${selectorHtml}
                         <div class="lm-review-box">
                             ${thumbHtml}
-                            <div class="lm-review-text">${escapeHtml(lm.reviewText)}</div>
+                            <div class="lm-review-text">${linkifyHtml(escapeHtml(lm.reviewText))}</div>
                         </div>
                         <div style="font-size:0.84rem; font-weight:700; color:var(--navy); margin-bottom:6px;">
                             📩 Chuỗi 3 tin nhắn Follow-up gửi khách hàng:
@@ -3138,7 +3148,7 @@
             <p style="font-size:8.5pt; font-weight:bold; color:#9A7336;">TÀI LIỆU QUÀ TẶNG KHÁCH HÀNG · CELESTA GOLD</p>
             <h1>${escapeHtml(lm.name)}</h1>
             <div style="border:1.5pt solid #9A7336; background:#FAF6EE; padding:12pt; margin-top:8pt;">
-                ${escapeHtml(lm.reviewText).replace(/\n/g, '<br>')}
+                ${linkifyHtml(escapeHtml(lm.reviewText)).replace(/\n/g, '<br>')}
             </div>
         `;
         downloadWordBlob(body, `Nam_Cham_Hut_Leads_Celesta_Gold_${getDateStamp()}.doc`);
