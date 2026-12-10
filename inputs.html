@@ -1506,6 +1506,7 @@
             const tpl = nPool[nOrder[i % nOrder.length]];
             cards.push({
                 code: `N0${i + 1}`,
+                tplKey: nOrder[i % nOrder.length],
                 stage: 'Nurture',
                 stepKh: 'BIẾT (Khách Nguội)',
                 stageClass: 'stage-nurture',
@@ -1521,6 +1522,7 @@
             const tpl = ePool[eOrder[i % eOrder.length]];
             cards.push({
                 code: `E0${i + 1}`,
+                tplKey: eOrder[i % eOrder.length],
                 stage: 'Educate',
                 stepKh: i < Math.ceil(dist.nE / 2) ? 'TIN (Khách Ấm)' : 'YÊU (Khách Ấm)',
                 stageClass: 'stage-educate',
@@ -1536,6 +1538,7 @@
             const tpl = cPool[i % cPool.length];
             cards.push({
                 code: `C0${i + 1}`,
+                tplKey: 'C' + (i % cPool.length),
                 stage: 'Convert',
                 stepKh: 'HÀNH ĐỘNG (Khách Nóng)',
                 stageClass: 'stage-convert',
@@ -1545,6 +1548,43 @@
                 ...JSON.parse(JSON.stringify(tpl))
             });
         }
+
+        // Gắn nam châm hút leads cho từng bài + viết CTA cuối bài dẫn tới đúng nam châm sẽ gửi khách
+        const APP_URL = 'https://celesta-gold-tool.vercel.app';
+        const MAGNETS = {
+            mat_gia_dong_tien: { kind: 'file', path: 'images/poster-1-goc-nhin-dau-tu.png', title: 'Poster Góc nhìn đầu tư trung hạn Nam Sài Gòn', neutral: 'Poster góc nhìn đầu tư trung hạn' },
+            so_phap_ly_cham_giao: { kind: 'text', title: 'Checklist 5 giấy tờ pháp lý cần kiểm tra', neutral: 'Checklist 5 giấy tờ pháp lý', native: true },
+            chung_cu_dong_duc: { kind: 'file', path: 'Testimonials/Poster_Bai-2_Cai-chu-thoang_v8.png', title: 'Poster Bài 2 — Thiết kế khe thoáng đối lưu gió tự nhiên', neutral: 'câu chuyện về căn hộ thoáng gió, riêng tư' },
+            ngan_sale_chao_hang: null,
+            so_sanh_dong_tien: { kind: 'web', url: APP_URL, title: 'Công cụ so sánh đầu tư 3 kịch bản (Báo cáo 1 trang)', native: true },
+            ha_tang_nam_sg: { kind: 'file', path: 'lead-magnet/NCHL-12-ha-tang.png', title: 'Infographic 12 đại công trình hạ tầng Khu Nam (2026–2029)' },
+            phap_ly_lien_danh: { kind: 'text', title: 'Checklist 5 giấy tờ pháp lý', native: true },
+            khong_gian_wellbeing: { kind: 'file', path: 'images/bang-thong-so-gold.png', title: 'Bảng thông số kỹ thuật dự án' },
+            lich_thanh_toan_htls: { kind: 'web', url: APP_URL, title: 'Bảng so sánh dòng tiền Lịch Chuẩn và Gói hỗ trợ lãi suất 3 năm' },
+            cho_thue_savills: { kind: 'file', path: 'lead-magnet/NCHL-Checklist-mua-de-thue.png', title: 'Checklist cho khách mua để thuê và đầu tư' },
+            C0: { kind: 'web', url: APP_URL, title: 'Báo cáo so sánh đầu tư 1 trang', native: true },
+            C1: { kind: 'video', url: 'https://www.youtube.com/watch?v=TfXQ7oo2k8Q', title: 'Tập 1 - Review Sale Gallery Celesta Avenue' },
+            C2: { kind: 'web', url: APP_URL, title: 'Bảng dòng tiền các lịch thanh toán theo mã căn' },
+            C3: { kind: 'file', path: 'lead-magnet/testimonial-b-linh-rise-v4.pdf', title: 'Câu chuyện thực tế của một chủ nhà Celesta Rise (PDF)' }
+        };
+        cards.forEach(c => {
+            const m = MAGNETS[c.tplKey];
+            c.magnet = m || null;
+            if (m && m.native && m.kind === 'web') { c.body = `${c.body}\n\n📊 Thử trực tiếp công cụ so sánh dòng tiền: ${m.url}`; return; }
+            if (!m || m.native) return;
+            const nur = c.stage === 'Nurture';
+            let line;
+            if (m.kind === 'web') {
+                line = `🎁 ${kh} thử trực tiếp công cụ so sánh dòng tiền ở link này nhé: ${m.url}`;
+            } else if (m.kind === 'video') {
+                line = `🎬 ${kh} xem video "${m.title}" để hình dung rõ hơn: ${m.url}`;
+            } else if (m.kind === 'text') {
+                line = `🎁 ${sale} có sẵn bản ${m.neutral || m.title} — ${kh} nhắn "NHẬN" ${sale} gửi qua Zalo nhé!`;
+            } else {
+                line = `🎁 ${sale} có sẵn ${nur ? (m.neutral || m.title) : '"' + m.title + '"'} — ${kh} nhắn "NHẬN" ${sale} gửi qua Zalo để ${kh} lưu lại xem dần nhé!`;
+            }
+            c.body = `${c.body}\n\n${line}`;
+        });
 
         // Phân bổ thông minh kho 23 ảnh thực tế (không trùng lặp ảnh giữa các thẻ trong cùng chuỗi)
         const personaImagePriority = {
@@ -1692,6 +1732,13 @@
                 <div class="shift-strip"><strong>Chuyển hóa tâm lý:</strong> ${escapeHtml(c.shift)}</div>
 
                 <div class="post-card-body" id="card_text_${idx}" contenteditable="true" oninput="onCardEdit(${idx})">${escapeHtml(c.fullText)}</div>
+
+                ${c.magnet ? `
+                <div class="no-print" style="margin:10px 0; padding:10px 12px; border:1px solid #E2D6BC; border-radius:10px; background:#FBF5E8; font-size:0.82rem;">
+                    <div style="font-weight:700; color:#8E6336;">📎 Nam châm hút leads gửi kèm bài này</div>
+                    <div style="font-weight:700; color:var(--navy); margin:3px 0;">${escapeHtml(c.magnet.title)}</div>
+                    <div>${c.magnet.url ? `<a href="${escapeHtml(c.magnet.url)}" target="_blank" rel="noopener">Mở link ↗</a>` : (c.magnet.path ? `<a href="${escapeHtml(c.magnet.path)}" target="_blank" rel="noopener">Mở tài liệu ↗</a>` : 'Xem mẫu cẩm nang ở Phần 4 (LM02)')}</div>
+                </div>` : ''}
 
                 <details class="card-kit-details no-print">
                     <summary>📎 Xem thêm: Hashtag · Seed Comment · Trả lời Inbox · Brief Visual/Video</summary>

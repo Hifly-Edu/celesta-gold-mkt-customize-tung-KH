@@ -2144,7 +2144,7 @@
                 image: 'Ảnh Phối Cảnh Toàn Dự Án.jpg',
                 hookTitle: 'CHECKLIST 5 GIẤY TỜ PHÁP LÝ BẮT BUỘC KIỂM TRA',
                 hookSub: 'Thước đo chuyên gia giúp bảo vệ an toàn dòng vốn BĐS',
-                lmPref: ['text:LM3'], nativeKey: 'text:LM3',
+                lmPref: ['text:LM3'], nativeKey: 'text:LM3', ctaHasMagnet: true,
                 focus: 'Đưa thước đo pháp lý chuẩn chuyên gia (Nên / Không nên)',
                 seedComment: 'Cứ bám đúng 5 giấy tờ có dấu đỏ này là loại được 90% rủi ro khi chọn căn hộ.',
                 inboxReply: `Dạ ${saleSign} gửi ${kh} bản Checklist 5 điểm pháp lý ngay đây ạ. Tiện thể ở trục Nguyễn Hữu Thọ hiện có dự án liên danh 3 quốc gia đáp ứng trọn vẹn cả 5 bước này, lúc nào tiện ${saleSign} gửi ${kh} đối chiếu thử nhé!`,
@@ -2175,7 +2175,7 @@
                 image: nhuCauChinh === 'Để ở' ? 'Hồ Ngọc Lam - Hồ Bơi Điện Phân Muối.jpg' : 'Hồ Ngọc Lam - Hồ Bơi Điện Phân (view buổi tối).jpg',
                 hookTitle: nhuCauChinh === 'Để ở' ? '4 THÔNG SỐ NHẬN DIỆN CĂN HỘ CAO CẤP THẬT' : 'NÊN & KHÔNG NÊN KHI SO SÁNH CÁC KÊNH VỐN',
                 hookSub: nhuCauChinh === 'Để ở' ? 'Mật độ thang máy · Thiết kế đơn/song lập · Chuẩn xanh · Vận hành' : 'Nguyên tắc cùng số vốn & Điểm hòa vốn minh bạch',
-                lmPref: nhuCauChinh === 'Để ở' ? ['file:bang-thong-so-gold.png','file:Poster_Bai-2_Cai-chu-thoang_v8.png','file:poster-2-thiet-ke-du-an.png','vid:yt_celesta_03'] : ['web:LM2','file:poster-1-goc-nhin-dau-tu.png'], nativeKey: nhuCauChinh === 'Để ở' ? 'file:bang-thong-so-gold.png' : 'web:LM2',
+                lmPref: nhuCauChinh === 'Để ở' ? ['file:bang-thong-so-gold.png','file:Poster_Bai-2_Cai-chu-thoang_v8.png','file:poster-2-thiet-ke-du-an.png','vid:yt_celesta_03'] : ['web:LM2','file:poster-1-goc-nhin-dau-tu.png'], nativeKey: nhuCauChinh === 'Để ở' ? 'file:bang-thong-so-gold.png' : 'web:LM2', ctaHasMagnet: nhuCauChinh !== 'Để ở',
                 focus: nhuCauChinh === 'Để ở' ? 'Thước đo kiến trúc & tiện ích Well-being' : 'Thước đo Điểm hòa vốn & Kịch bản Bất lợi',
                 seedComment: nhuCauChinh === 'Để ở' ? 'Mật độ 4 căn/thang máy và thiết kế đơn/song lập là 2 thứ ở thực mới thấy đáng tiền.' : 'Tính công bằng phần tiền nhàn rỗi và nhìn thẳng kịch bản bất lợi là cách tính sòng phẳng nhất.',
                 inboxReply: nhuCauChinh === 'Để ở'
@@ -2348,6 +2348,7 @@
             usedLm.add(key);
             const lm = resolveLm(key);
             // Nếu nam châm gán cho bài khác với nam châm mà lời kêu gọi gốc của bài nhắc tới → viết lại CTA cuối bài & trả lời inbox cho khớp
+            let ctaDone = false;
             if (p.nativeKey && key !== p.nativeKey) {
                 const isVid = lm.typeNum === 1 && /^https?:\/\//i.test(lm.downloadFile || '');
                 let cta, inbox;
@@ -2366,6 +2367,7 @@
                 }
                 p.inboxReply = inbox;
                 if (p.stage !== 'Nurture') {
+                    ctaDone = true;
                     const bl = p.bodyLines.slice();
                     let li = -1;
                     bl.forEach((l, i) => { if (/^👉/.test(l)) li = i; });
@@ -2373,6 +2375,28 @@
                     p.bodyLines = bl;
                     p.formattedContent = formatPostByChannel(selectedChannel, p.title, p.hook, p.bodyLines, p.hashtags);
                 }
+            }
+            // CTA cuối bài phải dẫn tới đúng nam châm sẽ gửi khách (bài nào chưa có thì thêm dòng ưu đãi nhận nam châm)
+            if (!ctaDone && !(p.ctaHasMagnet && key === p.nativeKey)) {
+                const nur = p.stage === 'Nurture';
+                const isVid2 = lm.typeNum === 1 && /^https?:\/\//i.test(lm.downloadFile || '');
+                const cleanName = (lm.name || '').replace(/\(?\s*Celesta Gold\s*\)?/gi, '').replace(/\s{2,}/g, ' ').replace(/\s+([—-])\s*$/, '').trim();
+                let offer;
+                if (lm.typeNum === 2) {
+                    offer = nur
+                        ? `🎁 ${saleSign} có sẵn một công cụ so sánh dòng tiền 3 kịch bản, ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo ạ.`
+                        : `🎁 ${kh} thử trực tiếp bảng so sánh dòng tiền 3 kịch bản ở link bên dưới, nhập số vốn của mình để xem Điểm hòa vốn nhé!`;
+                } else if (isVid2) {
+                    offer = nur
+                        ? `🎁 ${saleSign} có sẵn một video ngắn liên quan, ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để xem khi tiện ạ.`
+                        : `🎬 ${kh} xem video "${lm.name}" ở link bên dưới để hình dung rõ hơn, xem xong có băn khoăn gì ${saleSign} giải đáp cụ thể nhé!`;
+                } else if (lm.typeNum === 1) {
+                    offer = `🎁 ${saleSign} có sẵn "${nur ? cleanName : lm.name}" — ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để ${kh} lưu lại xem dần ạ.`;
+                } else {
+                    offer = `🎁 ${saleSign} có sẵn bản Checklist 5 giấy tờ pháp lý 1 trang — ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để ${kh} lưu lại dùng làm bộ lọc ạ.`;
+                }
+                p.bodyLines = p.bodyLines.concat([offer]);
+                p.formattedContent = formatPostByChannel(selectedChannel, p.title, p.hook, p.bodyLines, p.hashtags);
             }
             p.lmId = lm.id;
             p.lmName = `${lm.typeBadge}: ${lm.name}`;
