@@ -44,6 +44,13 @@
         }
 
         /* Top User & Admin Bar */
+
+        .app-tabs { display:flex; gap:6px; padding:8px 20px 0; background:#FBF5E8; border-bottom:2px solid #B1824E; position:sticky; top:0; z-index:50; }
+        .app-tab { appearance:none; border:1px solid #B1824E; border-bottom:none; background:#fff; color:#8E6336; font-weight:700; font-size:0.9rem; padding:9px 18px; border-radius:10px 10px 0 0; cursor:pointer; font-family:inherit; }
+        .app-tab.active { background:#8E6336; color:#FBF5E8; }
+        #toolPane { display:none; }
+        #toolPane iframe { width:100%; height:calc(100vh - 100px); min-height:600px; border:0; background:#fff; display:block; }
+        @media print { .app-tabs, #toolPane { display:none !important; } }
         .topbar {
             background: var(--navy-dark);
             border-bottom: 2px solid var(--gold);
@@ -909,6 +916,14 @@
         <button type="button" class="btn-top gold" onclick="openAdminModal()">🔑 Quản trị & Tạo User</button>
         <button type="button" class="btn-top" id="btnLogout" style="display:none;" onclick="logoutUser()">Đăng xuất</button>
     </div>
+</div>
+
+<div class="app-tabs no-print" role="tablist">
+    <button type="button" class="app-tab active" id="tabBtnPlan" role="tab" onclick="switchAppTab('plan')">📝 Kế hoạch nội dung &amp; Bài đăng</button>
+    <button type="button" class="app-tab" id="tabBtnTool" role="tab" onclick="switchAppTab('tool')">📊 Phân tích so sánh đầu tư</button>
+</div>
+<div id="toolPane" class="no-print">
+    <iframe id="toolFrame" title="Phân tích so sánh đầu tư Celesta Gold" data-src="https://celesta-gold-tool.vercel.app/" loading="lazy"></iframe>
 </div>
 
 <div class="container">
@@ -3216,6 +3231,20 @@
         `;
         downloadWordBlob(body, `Nam_Cham_Hut_Leads_Celesta_Gold_${getDateStamp()}.doc`);
     }
+</script>
+<script>
+    function switchAppTab(which) {
+        const tool = which === 'tool';
+        const frame = document.getElementById('toolFrame');
+        if (tool && !frame.src) frame.src = frame.getAttribute('data-src');
+        document.getElementById('toolPane').style.display = tool ? 'block' : 'none';
+        const main = document.querySelector('.container');
+        if (main) main.style.display = tool ? 'none' : '';
+        document.getElementById('tabBtnPlan').classList.toggle('active', !tool);
+        document.getElementById('tabBtnTool').classList.toggle('active', tool);
+        try { history.replaceState(null, '', tool ? '#phan-tich' : location.pathname + location.search); } catch (e) {}
+    }
+    window.addEventListener('DOMContentLoaded', () => { if (location.hash === '#phan-tich') switchAppTab('tool'); });
 </script>
 </body>
 </html>
