@@ -1609,6 +1609,9 @@
         const usedImages = new Set();
         cards.forEach((c, idx) => {
             c.day = `Ngày ${Math.round(1 + idx * stepDays)}`;
+            c.contactFooter = `📞 ${kh} liên hệ ngay với ${sale} qua Zalo/SĐT: ${cfg.sdtSale || '[điền SĐT của chuyên viên]'} để được tư vấn cụ thể hơn ạ!`;
+            if (!c.body.includes(c.contactFooter)) c.body = `${c.body}\n\n${c.contactFooter}`;
+            if (c.inboxReply && !c.inboxReply.includes(c.contactFooter)) c.inboxReply = `${c.inboxReply}\n\n${c.contactFooter}`;
             c.fullText = `${c.titles[0]}\n\n${c.body}`;
             if (!c.image || usedImages.has(c.image)) {
                 const nextUnique = priorityPool.find(fn => !usedImages.has(fn));

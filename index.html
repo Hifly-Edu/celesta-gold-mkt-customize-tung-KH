@@ -2419,6 +2419,25 @@
                 }
             }
         });
+        // Câu kết liên hệ: tự điền SĐT của chuyên viên vào cuối mọi bài đăng / tin nhắn / kịch bản inbox
+        const contactFooter = `📞 ${kh} liên hệ ngay với ${saleSign} qua Zalo/SĐT: ${salePhone || '[điền SĐT của chuyên viên]'} để được tư vấn cụ thể hơn ạ!`;
+        posts.forEach(p => {
+            const tag = p.hashtags || '';
+            let fc = p.formattedContent || '';
+            const idx = tag ? fc.lastIndexOf(tag) : -1;
+            if (idx >= 0) {
+                const head = fc.slice(0, idx).replace(/\s*\.\n\.\s*$/, '').trimEnd();
+                const tail = fc.slice(idx + tag.length).trim();
+                fc = head + (tail ? '\n\n' + tail : '') + '\n\n' + contactFooter + '\n\n' + (selectedChannel === 'Instagram' ? '.\n.\n' : '') + tag;
+            } else {
+                fc = fc.trimEnd() + '\n\n' + contactFooter;
+            }
+            p.formattedContent = fc;
+            if (p.inboxReply) p.inboxReply = String(p.inboxReply).trimEnd() + '\n\n' + contactFooter;
+        });
+        Object.values(lmCache).forEach(l => {
+            (l.followUps || []).forEach(fu => { if (fu && fu.msg && !fu.msg.includes(contactFooter)) fu.msg = fu.msg.trimEnd() + '\n\n' + contactFooter; });
+        });
         const leadMagnets = Object.values(lmCache).filter(l => posts.some(p => p.lmId === l.id));
 
         generatedPlan = {
