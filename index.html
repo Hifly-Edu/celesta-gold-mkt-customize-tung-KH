@@ -1794,56 +1794,63 @@
             path: 'lead-magnet/testimonial-b-linh-rise-v4.pdf',
             altFiles: [],
             category: 'all',
-            title: 'Hồ sơ Câu chuyện & Góc nhìn Khách hàng thực tế (PDF)',
-            summary: 'Tài liệu chia sẻ trải nghiệm thực tế và góc nhìn đánh giá khách quan giúp củng cố niềm tin trước khi ra quyết định.'
+            title: 'Bọn em rất happy với căn nhà của mình',
+            testimonial: true,
+            summary: 'Câu chuyện thực tế của một gia đình cư dân Celesta Rise sau khi nhận nhà.'
         },
         {
             file: 'Poster 1 - Góc nhìn đầu tư.png',
             path: 'images/poster-1-goc-nhin-dau-tu.png',
             altFiles: [],
             category: 'dau_tu',
-            title: 'Poster 1 — Góc nhìn đầu tư trung hạn Nam Sài Gòn',
-            summary: 'Poster trực quan phân tích biên độ an toàn và tư duy đặt cùng số vốn lên bàn cân.'
+            title: 'Vì sao người trong nghề chọn Celesta Rise?',
+            testimonial: true,
+            summary: 'Chia sẻ thực tế từ cư dân Celesta Rise: vì sao người làm trong nghề vẫn chọn sống và đầu tư tại đây.'
         },
         {
             file: 'Poster 2 - Thiết kế dự án.png',
             path: 'images/poster-2-thiet-ke-du-an.png',
             altFiles: [],
             category: 'o_thuc',
-            title: 'Poster 2 — Thiết kế kiến trúc Boutique Luxury 420 căn',
-            summary: 'Điểm nhấn kiến trúc Neo-Tropicalia, đại sảnh Grand Duplex cao 8m và chứng nhận xanh BCA Green Mark Gold.'
+            title: 'Keppel nói được, làm được',
+            testimonial: true,
+            summary: 'Chia sẻ thực tế từ cư dân Celesta Rise về việc chủ đầu tư Keppel cam kết gì và bàn giao đúng như vậy.'
         },
         {
             file: 'Poster_Bai-1_Vi-vo-chot_v8.png',
             path: 'Testimonials/Poster_Bai-1_Vi-vo-chot_v8.png',
             altFiles: [],
             category: 'all',
-            title: 'Poster Bài 1 — Điểm chạm quyết định đầu tư',
-            summary: 'Hình ảnh truyền thông tóm tắt lợi thế cốt lõi giúp khách hàng dễ ghi nhớ và chia sẻ.'
+            title: 'Vì vợ chốt',
+            testimonial: true,
+            summary: 'Chia sẻ thực tế từ cư dân Celesta Rise: điều gì khiến cả gia đình chốt căn.'
         },
         {
             file: 'Poster_Bai-2_Cai-chu-thoang_v8.png',
             path: 'Testimonials/Poster_Bai-2_Cai-chu-thoang_v8.png',
             altFiles: [],
             category: 'o_thuc',
-            title: 'Poster Bài 2 — Thiết kế khe thoáng đối lưu gió tự nhiên',
-            summary: 'Minh họa lợi ích của 90% căn hộ đơn lập & song lập giảm chung vách ồn và tối ưu thông gió.'
+            title: 'Cái chữ thoáng quan trọng lắm',
+            testimonial: true,
+            summary: 'Chia sẻ thực tế từ cư dân Celesta Rise về khác biệt khi căn hộ thoáng gió, ít chung vách.'
         },
         {
             file: 'Poster_Bai-3_Song-trong-resort_v8.png',
             path: 'Testimonials/Poster_Bai-3_Song-trong-resort_v8.png',
             altFiles: [],
             category: 'o_thuc',
-            title: 'Poster Bài 3 — Trải nghiệm sống chuẩn Resort mỗi ngày',
-            summary: 'Khắc họa không gian nghỉ dưỡng với Hồ Ngọc Lam điện phân muối 50m và Cầu Cảnh Quan Hoàng Kim.'
+            title: 'Như đang được ở resort',
+            testimonial: true,
+            summary: 'Chia sẻ thực tế từ cư dân Celesta Rise về nếp sống hằng ngày với tiện ích nội khu.'
         },
         {
             file: 'Poster_Bai-4_Ky-vong-va-thuc-te_v8.png',
             path: 'Testimonials/Poster_Bai-4_Ky-vong-va-thuc-te_v8.png',
             altFiles: [],
             category: 'dau_tu',
-            title: 'Poster Bài 4 — Kỳ vọng và Thực tế bài toán dòng tiền',
-            summary: 'So sánh minh bạch giữa kỳ vọng thị trường và dữ liệu thực tế cho nhà đầu tư thận trọng.'
+            title: 'Kỳ vọng và Thực tế bài toán dòng tiền',
+            testimonial: true,
+            summary: 'Chia sẻ thực tế từ cư dân Celesta Rise: kỳ vọng ban đầu so với thực tế về dòng tiền khi nhận nhà.'
         }
     ];
 
@@ -2310,7 +2317,7 @@
                 const fItem = GITHUB_LEAD_MAGNET_FILES.find(x => baseName(x.path) === nm || x.file === nm);
                 if (!fItem) return null;
                 lm = {
-                    typeNum: 1, typeBadge: /\.pdf$/i.test(fItem.path || '') ? 'Tài liệu PDF' : 'Hình ảnh / Tài liệu có sẵn',
+                    typeNum: 1, testimonial: !!fItem.testimonial, typeBadge: fItem.testimonial ? 'Testimonial cư dân Celesta Rise' : (/\.pdf$/i.test(fItem.path || '') ? 'Tài liệu PDF' : 'Hình ảnh / Tài liệu có sẵn'),
                     name: fItem.title, previewImg: fItem.file, downloadFile: fItem.file,
                     reviewText: `📦 TÀI LIỆU NAM CHÂM HÚT LEADS:\n• Tên tài liệu: ${fItem.title}\n• Tệp gốc: ${fItem.file}\n• Nội dung chính: ${fItem.summary}`,
                     summary: fItem.summary, category: fItem.category,
@@ -2379,21 +2386,24 @@
             // CTA cuối bài phải dẫn tới đúng nam châm sẽ gửi khách (bài nào chưa có thì thêm dòng ưu đãi nhận nam châm)
             if (!ctaDone && !(p.ctaHasMagnet && key === p.nativeKey)) {
                 const nur = p.stage === 'Nurture';
+                const SaleSign = saleSign.charAt(0).toUpperCase() + saleSign.slice(1);
                 const isVid2 = lm.typeNum === 1 && /^https?:\/\//i.test(lm.downloadFile || '');
                 const cleanName = (lm.name || '').replace(/\(?\s*Celesta Gold\s*\)?/gi, '').replace(/\s{2,}/g, ' ').replace(/\s+([—-])\s*$/, '').trim();
                 let offer;
                 if (lm.typeNum === 2) {
                     offer = nur
-                        ? `🎁 ${saleSign} có sẵn một công cụ so sánh dòng tiền 3 kịch bản, ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo ạ.`
+                        ? `🎁 ${SaleSign} có sẵn một công cụ so sánh dòng tiền 3 kịch bản, ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo ạ.`
                         : `🎁 ${kh} thử trực tiếp bảng so sánh dòng tiền 3 kịch bản ở link bên dưới, nhập số vốn của mình để xem Điểm hòa vốn nhé!`;
                 } else if (isVid2) {
                     offer = nur
-                        ? `🎁 ${saleSign} có sẵn một video ngắn liên quan, ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để xem khi tiện ạ.`
+                        ? `🎁 ${SaleSign} có sẵn một video ngắn liên quan, ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để xem khi tiện ạ.`
                         : `🎬 ${kh} xem video "${lm.name}" ở link bên dưới để hình dung rõ hơn, xem xong có băn khoăn gì ${saleSign} giải đáp cụ thể nhé!`;
+                } else if (lm.typeNum === 1 && lm.testimonial) {
+                    offer = `🎁 Tham khảo ngay góc nhìn của cư dân Celesta Rise: «${lm.name}» — ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để ${kh} lưu lại xem dần ạ.`;
                 } else if (lm.typeNum === 1) {
-                    offer = `🎁 ${saleSign} có sẵn "${nur ? cleanName : lm.name}" — ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để ${kh} lưu lại xem dần ạ.`;
+                    offer = `🎁 ${SaleSign} có sẵn "${nur ? cleanName : lm.name}" — ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để ${kh} lưu lại xem dần ạ.`;
                 } else {
-                    offer = `🎁 ${saleSign} có sẵn bản Checklist 5 giấy tờ pháp lý 1 trang — ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để ${kh} lưu lại dùng làm bộ lọc ạ.`;
+                    offer = `🎁 ${SaleSign} có sẵn bản Checklist 5 giấy tờ pháp lý 1 trang — ${kh} nhắn "NHẬN" ${saleSign} gửi qua Zalo để ${kh} lưu lại dùng làm bộ lọc ạ.`;
                 }
                 p.bodyLines = p.bodyLines.concat([offer]);
                 p.formattedContent = formatPostByChannel(selectedChannel, p.title, p.hook, p.bodyLines, p.hashtags);

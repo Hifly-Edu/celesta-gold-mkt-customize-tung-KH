@@ -1552,9 +1552,9 @@
         // Gắn nam châm hút leads cho từng bài + viết CTA cuối bài dẫn tới đúng nam châm sẽ gửi khách
         const APP_URL = 'https://celesta-gold-tool.vercel.app';
         const MAGNETS = {
-            mat_gia_dong_tien: { kind: 'file', path: 'images/poster-1-goc-nhin-dau-tu.png', title: 'Poster Góc nhìn đầu tư trung hạn Nam Sài Gòn', neutral: 'Poster góc nhìn đầu tư trung hạn' },
+            mat_gia_dong_tien: { kind: 'file', path: 'images/poster-1-goc-nhin-dau-tu.png', title: 'Vì sao người trong nghề chọn Celesta Rise?', testimonial: true },
             so_phap_ly_cham_giao: { kind: 'text', title: 'Checklist 5 giấy tờ pháp lý cần kiểm tra', neutral: 'Checklist 5 giấy tờ pháp lý', native: true },
-            chung_cu_dong_duc: { kind: 'file', path: 'Testimonials/Poster_Bai-2_Cai-chu-thoang_v8.png', title: 'Poster Bài 2 — Thiết kế khe thoáng đối lưu gió tự nhiên', neutral: 'câu chuyện về căn hộ thoáng gió, riêng tư' },
+            chung_cu_dong_duc: { kind: 'file', path: 'Testimonials/Poster_Bai-2_Cai-chu-thoang_v8.png', title: 'Cái chữ thoáng quan trọng lắm', testimonial: true },
             ngan_sale_chao_hang: null,
             so_sanh_dong_tien: { kind: 'web', url: APP_URL, title: 'Công cụ so sánh đầu tư 3 kịch bản (Báo cáo 1 trang)', native: true },
             ha_tang_nam_sg: { kind: 'file', path: 'lead-magnet/NCHL-12-ha-tang.png', title: 'Infographic 12 đại công trình hạ tầng Khu Nam (2026–2029)' },
@@ -1565,7 +1565,7 @@
             C0: { kind: 'web', url: APP_URL, title: 'Báo cáo so sánh đầu tư 1 trang', native: true },
             C1: { kind: 'video', url: 'https://www.youtube.com/watch?v=TfXQ7oo2k8Q', title: 'Tập 1 - Review Sale Gallery Celesta Avenue' },
             C2: { kind: 'web', url: APP_URL, title: 'Bảng dòng tiền các lịch thanh toán theo mã căn' },
-            C3: { kind: 'file', path: 'lead-magnet/testimonial-b-linh-rise-v4.pdf', title: 'Câu chuyện thực tế của một chủ nhà Celesta Rise (PDF)' }
+            C3: { kind: 'file', path: 'lead-magnet/testimonial-b-linh-rise-v4.pdf', title: 'Bọn em rất happy với căn nhà của mình', testimonial: true }
         };
         cards.forEach(c => {
             const m = MAGNETS[c.tplKey];
@@ -1573,15 +1573,18 @@
             if (m && m.native && m.kind === 'web') { c.body = `${c.body}\n\n📊 Thử trực tiếp công cụ so sánh dòng tiền: ${m.url}`; return; }
             if (!m || m.native) return;
             const nur = c.stage === 'Nurture';
+            const Sale = String(sale).charAt(0).toUpperCase() + String(sale).slice(1);
             let line;
             if (m.kind === 'web') {
                 line = `🎁 ${kh} thử trực tiếp công cụ so sánh dòng tiền ở link này nhé: ${m.url}`;
             } else if (m.kind === 'video') {
                 line = `🎬 ${kh} xem video "${m.title}" để hình dung rõ hơn: ${m.url}`;
             } else if (m.kind === 'text') {
-                line = `🎁 ${sale} có sẵn bản ${m.neutral || m.title} — ${kh} nhắn "NHẬN" ${sale} gửi qua Zalo nhé!`;
+                line = `🎁 ${Sale} có sẵn bản ${m.neutral || m.title} — ${kh} nhắn "NHẬN" ${sale} gửi qua Zalo nhé!`;
+            } else if (m.testimonial) {
+                line = `🎁 Tham khảo ngay góc nhìn của cư dân Celesta Rise: «${m.title}» — ${kh} nhắn "NHẬN" ${sale} gửi qua Zalo để ${kh} lưu lại xem dần nhé!`;
             } else {
-                line = `🎁 ${sale} có sẵn ${nur ? (m.neutral || m.title) : '"' + m.title + '"'} — ${kh} nhắn "NHẬN" ${sale} gửi qua Zalo để ${kh} lưu lại xem dần nhé!`;
+                line = `🎁 ${Sale} có sẵn ${nur ? (m.neutral || m.title) : '"' + m.title + '"'} — ${kh} nhắn "NHẬN" ${sale} gửi qua Zalo để ${kh} lưu lại xem dần nhé!`;
             }
             c.body = `${c.body}\n\n${line}`;
         });
